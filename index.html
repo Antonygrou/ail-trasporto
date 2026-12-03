@@ -27,7 +27,6 @@
     --green-soft: #eaf5eb;
     --amber-bg: #fff8e1;
     --amber-text: #8d5b00;
-    --amber-border: #ffe082;
     --surface: #ffffff;
     --surface-muted: #f4f5f7;
     --text: #111827;
@@ -59,68 +58,53 @@ body {
 
 .container {
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
     margin: auto 0;
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-radius: var(--radius);
-    padding: 18px 20px 20px;
+    padding: 16px 18px 18px;
     box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
 }
 
-.top-bar {
+/* Single compact header row */
+.header-bar {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 14px;
 }
-
-.top-actions {
+.logo { width: 98px; height: auto; flex-shrink: 0; display: block; }
+.header-actions {
     display: flex;
     align-items: center;
     gap: 6px;
 }
-
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    background: var(--green-soft);
-    color: var(--green);
-}
-.status-pill.offline { background: var(--amber-bg); color: var(--amber-text); }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
 .btn-sheet-top {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 32px;
-    padding: 0 11px;
+    height: 34px;
+    padding: 0 12px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: #ffffff;
     color: var(--text);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     text-decoration: none;
 }
 .btn-sheet-top:hover { border-color: var(--green); color: var(--green); }
-
 .icon-btn {
     border: 1px solid var(--border);
     background: #ffffff;
     color: var(--text-light);
-    height: 32px;
-    width: 32px;
+    height: 34px;
+    width: 34px;
     border-radius: 999px;
     cursor: pointer;
     display: inline-flex;
@@ -129,40 +113,21 @@ body {
 }
 .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-.banner {
+/* Banners only shown when offline / pending sync / error */
+.status-banner {
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     border-radius: 12px;
-    padding: 9px 11px;
+    padding: 8px 12px;
     margin-bottom: 12px;
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--amber-bg);
+    color: var(--amber-text);
 }
-.banner.visible { display: flex; }
-.install-banner { background: var(--surface-muted); color: var(--text); }
-.sync-banner { background: var(--amber-bg); color: var(--amber-text); font-weight: 600; }
-
-.btn-install {
-    border: none;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 11px;
-    border-radius: 9px;
-    cursor: pointer;
-}
-.btn-dismiss {
-    border: none;
-    background: transparent;
-    color: var(--text-light);
-    font-size: 18px;
-    line-height: 1;
-    padding: 2px 5px;
-    cursor: pointer;
-}
+.status-banner.visible { display: flex; }
 .btn-sync-now {
     border: none;
     background: #8d5b00;
@@ -174,45 +139,6 @@ body {
     cursor: pointer;
     flex-shrink: 0;
 }
-
-.header {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 14px;
-}
-.logo { width: 80px; height: auto; flex-shrink: 0; }
-.brand-text h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; color: var(--primary); line-height: 1.1; }
-.brand-text p { font-size: 12px; font-weight: 600; color: var(--text-light); margin-top: 2px; }
-
-.nav-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    background: var(--surface-muted);
-    padding: 4px;
-    border-radius: 14px;
-    margin-bottom: 14px;
-}
-.nav-tab {
-    border: none;
-    background: transparent;
-    padding: 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-light);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-.nav-tab.active {
-    background: #ffffff;
-    color: var(--primary);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
 
 .form-error {
     display: none;
@@ -239,69 +165,38 @@ body {
 }
 .form-warn.visible { display: block; }
 
-.date-nav-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: var(--surface-muted);
-    border-radius: 16px;
-    padding: 10px;
-    margin-bottom: 14px;
-}
-.quick-days-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.quick-day-pills {
-    display: flex;
-    gap: 6px;
-}
-.pill-btn {
-    border: none;
-    background: #ffffff;
-    color: var(--text);
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-.pill-btn.active {
-    background: var(--primary);
-    color: #ffffff;
-}
-.sheet-badge {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-light);
-    white-space: nowrap;
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+
+/* Single-line date stepper */
+.date-stepper-wrap {
+    margin-bottom: 12px;
 }
 .date-stepper {
     display: grid;
     grid-template-columns: 38px minmax(0, 1fr) 38px 38px;
     gap: 6px;
     align-items: center;
+    background: var(--surface-muted);
+    padding: 6px;
+    border-radius: 15px;
 }
 .step-btn {
     height: 40px;
     border: none;
     background: #ffffff;
-    border-radius: 11px;
+    border-radius: 10px;
     font-size: 18px;
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
     color: var(--text);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 .step-btn:hover { color: var(--primary); }
-
 .date-picker-btn {
     width: 100%;
     min-width: 0;
@@ -322,16 +217,20 @@ body {
 .date-stepper .date-picker-btn {
     height: 40px;
     border: none;
-    border-radius: 11px;
+    border-radius: 10px;
     justify-content: center;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
-.date-picker-btn:hover { border-color: var(--primary); }
 .date-picker-btn.is-invalid { border: 1px solid var(--primary); background: #fff8f8; }
-
-.day-meta-strip {
-    margin-top: 10px;
+.sheet-meta-line {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-top: 7px;
 }
+
+/* Active NO Dima / Note alerts (shown ONLY when set on that day) */
 .day-active-alerts {
     display: none;
     flex-wrap: wrap;
@@ -340,66 +239,18 @@ body {
 }
 .day-active-alerts.visible { display: flex; }
 .alert-chip {
+    border: none;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
+    cursor: pointer;
 }
 .alert-chip-danger { background: var(--primary-soft); color: var(--primary-dark); }
 .alert-chip-info { background: #eff6ff; color: #1d4ed8; }
-.day-meta-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-.meta-pill-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: #ffffff;
-    color: var(--text-light);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
-.meta-pill-btn.active {
-    background: var(--primary-soft);
-    border-color: rgba(211, 47, 47, 0.35);
-    color: var(--primary-dark);
-}
-.meta-pill-btn.has-note {
-    background: #eff6ff;
-    border-color: rgba(37, 99, 235, 0.3);
-    color: #1d4ed8;
-}
-.meta-note-drawer {
-    display: none;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-    margin-top: 8px;
-}
-.meta-note-drawer.visible { display: grid; }
-.meta-note-drawer input { height: 40px; border-radius: 11px; font-size: 14px; }
-.btn-save-meta {
-    height: 40px;
-    padding: 0 14px;
-    border: none;
-    border-radius: 11px;
-    background: #111827;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-.btn-save-meta:disabled { opacity: 0.6; cursor: wait; }
 
 .trips-list {
     display: flex;
@@ -457,7 +308,7 @@ body {
 
 .empty-state {
     text-align: center;
-    padding: 20px 14px;
+    padding: 22px 14px;
     background: var(--surface-muted);
     border-radius: 16px;
     color: var(--text-light);
@@ -468,9 +319,7 @@ body {
     align-items: center;
     gap: 12px;
 }
-.empty-state .btn-soft-primary {
-    max-width: 260px;
-}
+.empty-state .btn-soft-primary { max-width: 240px; }
 
 .btn-soft-primary {
     width: 100%;
@@ -485,6 +334,55 @@ body {
 }
 .btn-soft-primary:hover { background: #fbdada; }
 
+/* Add/Edit view top bar */
+.subview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.btn-back {
+    border: none;
+    background: var(--surface-muted);
+    color: var(--text);
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.subview-title { font-size: 15px; font-weight: 800; color: var(--text); }
+
+.mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--surface-muted);
+    padding: 4px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+}
+.mode-tab {
+    border: none;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+}
+.mode-tab.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
 .form-group { margin-bottom: 12px; width: 100%; }
 .inner-label {
     display: block;
@@ -495,7 +393,7 @@ body {
     letter-spacing: 0.6px;
     color: var(--text-light);
 }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 
 input, select, button { font-family: inherit; font-size: 16px; }
 input, select {
@@ -519,7 +417,7 @@ input.is-invalid, select.is-invalid {
     background: #fff8f8;
 }
 
-.patient-picker-card {
+.card-block {
     background: var(--surface-muted);
     border-radius: 16px;
     padding: 12px;
@@ -568,17 +466,17 @@ input.is-invalid, select.is-invalid {
     cursor: pointer;
 }
 
-.mode-row {
+.check-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    padding: 6px 2px 12px;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 600;
-    color: var(--text-light);
+    color: var(--text);
+    cursor: pointer;
+    padding: 2px 0;
 }
-.mode-row select { width: auto; height: 34px; font-size: 13px; padding: 0 10px; border-radius: 10px; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--primary); }
 
 .btn-submit {
     width: 100%;
@@ -607,7 +505,7 @@ details.history-panel summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 4px;
+    padding: 4px;
 }
 details.history-panel summary::-webkit-details-marker { display: none; }
 .history-list {
@@ -640,14 +538,6 @@ details.history-panel summary::-webkit-details-marker { display: none; }
 }
 .badge-ok { background: var(--green-soft); color: var(--green); }
 .badge-pending { background: var(--amber-bg); color: var(--amber-text); }
-
-.footer {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-light);
-}
 
 .success-screen {
     position: absolute;
@@ -713,6 +603,16 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 .btn-cancel { border: 1px solid var(--border); background: #ffffff; color: var(--text); }
 .btn-primary-sm { border: none; background: var(--primary); color: #ffffff; }
 
+.install-box {
+    background: var(--surface-muted);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text-light);
+    margin-top: 10px;
+}
+
 .cal-header {
     display: flex;
     align-items: center;
@@ -759,7 +659,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     }
     .container { padding: 14px 14px 16px; border-radius: 22px; }
     .grid-2 { grid-template-columns: 1fr; gap: 0; }
-    .date-stepper { grid-template-columns: 36px minmax(0, 1fr) 36px 36px; gap: 5px; }
+    .date-stepper { grid-template-columns: 36px minmax(0, 1fr) 36px 36px; gap: 5px; padding: 5px; }
     .step-btn, .date-stepper .date-picker-btn { height: 38px; font-size: 14.5px; }
 }
 </style>
@@ -772,17 +672,14 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
         <div class="success-title" id="successTitle">Salvato!</div>
         <div class="success-text" id="successText"></div>
         <div class="success-actions">
-            <button type="button" class="btn-submit" id="viewScheduleAfterSaveBtn">Vedi calendario</button>
-            <button type="button" class="btn-secondary" id="newBookingBtn">Nuova registrazione</button>
+            <button type="button" class="btn-submit" id="viewScheduleAfterSaveBtn">Torna al calendario</button>
+            <button type="button" class="btn-secondary" id="newBookingBtn">Nuovo inserimento</button>
         </div>
     </div>
 
-    <div class="top-bar">
-        <div class="status-pill" id="networkStatusPill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="networkStatusText">Online</span>
-        </div>
-        <div class="top-actions">
+    <header class="header-bar">
+        <img src="logo.png" alt="AIL Novara VCO" class="logo" width="98" height="32" />
+        <div class="header-actions">
             <a id="sheetLinkTop" class="btn-sheet-top" href="#" target="_blank" rel="noopener noreferrer">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
                 <span>Tabella</span>
@@ -791,46 +688,18 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.41 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
         </div>
-    </div>
-
-    <div class="banner install-banner" id="installBanner">
-        <span id="installText"></span>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button type="button" class="btn-install" id="installBtn" style="display:none;">Installa</button>
-            <button type="button" class="btn-dismiss" id="dismissInstallBtn" aria-label="Chiudi">×</button>
-        </div>
-    </div>
-
-    <div class="banner sync-banner" id="syncBanner">
-        <span id="syncBannerText"></span>
-        <button type="button" class="btn-sync-now" id="syncNowBtn">Sincronizza</button>
-    </div>
-
-    <header class="header">
-        <img src="logo.png" alt="AIL Novara VCO" class="logo" width="80" height="26" />
-        <div class="brand-text">
-            <h1>AIL Novara</h1>
-            <p>Gestione Trasporti</p>
-        </div>
     </header>
 
-    <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" id="tabScheduleBtn" role="tab" aria-selected="true">Calendario</button>
-        <button type="button" class="nav-tab" id="tabAddBtn" role="tab" aria-selected="false">+ Nuovo</button>
+    <div class="status-banner" id="statusBanner">
+        <span id="statusBannerText"></span>
+        <button type="button" class="btn-sync-now" id="syncNowBtn" style="display:none;">Sincronizza</button>
     </div>
 
     <div class="form-error" id="globalError" role="alert" aria-live="polite"></div>
 
-    <!-- TAB 1: CALENDARIO -->
-    <section class="tab-panel active" id="schedulePanel" role="tabpanel">
-        <div class="date-nav-bar">
-            <div class="quick-days-row">
-                <div class="quick-day-pills">
-                    <button type="button" class="pill-btn" id="btnToday">Oggi</button>
-                    <button type="button" class="pill-btn" id="btnTomorrow">Domani</button>
-                </div>
-                <span class="sheet-badge" id="sheetTabBadge">—</span>
-            </div>
+    <!-- VISTA PRINCIPALE: CALENDARIO GIORNALIERO -->
+    <section class="view-panel active" id="schedulePanel">
+        <div class="date-stepper-wrap">
             <div class="date-stepper">
                 <button type="button" class="step-btn" id="prevDayBtn" aria-label="Giorno precedente">‹</button>
                 <button type="button" id="scheduleDateBtn" class="date-picker-btn" aria-haspopup="dialog" aria-label="Seleziona data">—</button>
@@ -839,31 +708,32 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                 </button>
             </div>
+            <div class="sheet-meta-line" id="sheetTabBadge">—</div>
         </div>
 
         <div class="day-active-alerts" id="dayActiveAlerts"></div>
 
         <div class="trips-list" id="scheduleTripsList"></div>
 
-        <button type="button" class="btn-soft-primary" id="quickAddForDayBtn" style="display:none;">+ Aggiungi trasporto per questo giorno</button>
-
-        <div class="day-meta-strip">
-            <div class="day-meta-pills">
-                <button type="button" class="meta-pill-btn" id="noDimaToggleBtn" aria-pressed="false">NO Dima</button>
-                <button type="button" class="meta-pill-btn" id="noteToggleBtn" aria-expanded="false">+ Nota giorno</button>
-                <span id="metaSaveHint" style="font-size:12px;color:var(--green);font-weight:700;"></span>
-            </div>
-            <div class="meta-note-drawer" id="metaNoteDrawer">
-                <input type="text" id="dayNoteInput" placeholder="Scrivi nota del giorno..." aria-label="Nota del giorno" />
-                <button type="button" class="btn-save-meta" id="saveDayMetaBtn">Salva</button>
-            </div>
-        </div>
+        <button type="button" class="btn-soft-primary" id="quickAddForDayBtn" style="display:none;">+ Aggiungi</button>
     </section>
 
-    <!-- TAB 2: NUOVO TRASPORTO -->
-    <section class="tab-panel" id="addPanel" role="tabpanel">
+    <!-- VISTA INSERIMENTO -->
+    <section class="view-panel" id="addPanel">
+        <div class="subview-header">
+            <button type="button" class="btn-back" id="backToScheduleBtn">‹ Indietro</button>
+            <span class="subview-title">Nuovo inserimento</span>
+            <span style="width:72px;"></span>
+        </div>
+
+        <div class="mode-switch" role="tablist">
+            <button type="button" class="mode-tab active" id="modeTripBtn" role="tab" aria-selected="true">Trasporto</button>
+            <button type="button" class="mode-tab" id="modeMetaBtn" role="tab" aria-selected="false">NO Dima / Nota</button>
+        </div>
+
+        <!-- Form A: Trasporto paziente -->
         <form id="bookingForm" novalidate>
-            <div class="patient-picker-card">
+            <div class="card-block">
                 <label class="inner-label" for="patientSelect" style="margin-bottom:0;">Paziente</label>
                 <input type="search" id="patientSearch" placeholder="Filtra per cognome o città..." aria-label="Cerca paziente nel foglio" />
                 <select id="patientSelect" required></select>
@@ -889,33 +759,66 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 
             <div class="form-warn" id="weekendWarn"></div>
 
-            <div class="form-group" style="margin-bottom:8px;">
+            <div class="form-group" style="margin-bottom:12px;">
                 <span class="inner-label">Date e orari</span>
                 <div id="tripsContainer"></div>
                 <button type="button" class="btn-soft-primary" id="addTripBtn">+ Aggiungi un altro giorno (Max 5)</button>
             </div>
 
-            <div class="mode-row">
-                <span>Se la cella ha già un valore:</span>
-                <select id="writeModeSelect" aria-label="Modalità di scrittura">
-                    <option value="append">Aggiungi con « / »</option>
-                    <option value="replace">Sostituisci</option>
-                </select>
+            <button type="submit" class="btn-submit" id="submitBtn">Salva nella Tabella</button>
+        </form>
+
+        <!-- Form B: NO Dima / Nota su singolo giorno o periodo -->
+        <form id="metaForm" style="display:none;" novalidate>
+            <div class="card-block">
+                <div class="grid-2">
+                    <div class="form-group" style="margin-bottom:4px;">
+                        <label class="inner-label" for="metaFromBtn">Dal</label>
+                        <input type="hidden" id="metaFromInput" />
+                        <button type="button" id="metaFromBtn" class="date-picker-btn" aria-haspopup="dialog">—</button>
+                    </div>
+                    <div class="form-group" style="margin-bottom:4px;">
+                        <label class="inner-label" for="metaToBtn">Al</label>
+                        <input type="hidden" id="metaToInput" />
+                        <button type="button" id="metaToBtn" class="date-picker-btn" aria-haspopup="dialog">—</button>
+                    </div>
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" id="metaWeekdaysOnly" checked />
+                    <span>Solo giorni feriali (Lun–Ven)</span>
+                </label>
             </div>
 
-            <button type="submit" class="btn-submit" id="submitBtn">Salva nella Tabella</button>
+            <div class="card-block">
+                <div class="form-group" style="margin-bottom:4px;">
+                    <label class="inner-label" for="metaNoDimaAction">NO Dima</label>
+                    <select id="metaNoDimaAction">
+                        <option value="keep">Lascia invariato</option>
+                        <option value="set">Imposta NO Dima (X)</option>
+                        <option value="clear">Rimuovi NO Dima</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="inner-label" for="metaNoteInput">Nota del giorno</label>
+                    <input type="text" id="metaNoteInput" placeholder="Es. STELLE, ferie, evento..." />
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" id="metaClearNote" />
+                    <span>Svuota la nota esistente</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitMetaBtn">Salva nel Foglio</button>
         </form>
     </section>
 
-    <details class="history-panel" id="historyPanel">
+    <details class="history-panel" id="historyPanel" style="display:none;">
         <summary>
             <span>Registro locale</span>
             <span id="historyCount">0</span>
         </summary>
         <div class="history-list" id="historyList"></div>
     </details>
-
-    <footer class="footer">AIL Novara • Pannello Operatori</footer>
 </main>
 
 <!-- Calendario italiano -->
@@ -957,9 +860,9 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     </div>
 </dialog>
 
-<!-- Impostazioni connessione -->
+<!-- Impostazioni connessione e installazione -->
 <dialog id="settingsDialog">
-    <div class="dialog-title">Impostazioni connessione</div>
+    <div class="dialog-title">Impostazioni</div>
     <div class="form-group">
         <label class="inner-label" for="scriptUrlInput">Google Apps Script URL (/exec)</label>
         <input type="url" id="scriptUrlInput" />
@@ -967,6 +870,10 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     <div class="form-group" style="margin-bottom:4px;">
         <label class="inner-label" for="sheetUrlInput">Google Foglio URL</label>
         <input type="url" id="sheetUrlInput" />
+    </div>
+    <div class="install-box" id="settingsInstallBox" style="display:none;">
+        <div id="settingsInstallText"></div>
+        <button type="button" class="btn-soft-primary" id="settingsInstallBtn" style="margin-top:8px;display:none;">Installa app sul dispositivo</button>
     </div>
     <div class="dialog-actions">
         <button type="button" class="btn-cancel" id="resetSettingsBtn">Ripristina</button>
@@ -978,6 +885,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const MAX_TRIPS = 5;
+    const MAX_META_RANGE_DAYS = 31;
     const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuBRRH8Hm3sZ4F56baU5YrPXVV3S9vaEuy53i5wJoMPgjF7N5JEx-jmeHSkbZRfqwV/exec';
     const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1E68CgHS_0EgLk7XfAIj4qtOq0AA001KOi279iuhjHHw/edit';
 
@@ -986,8 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sheetUrl: 'ail_sheet_url_v2',
         pending: 'ail_pending_sync_v2',
         history: 'ail_trip_history_v2',
-        monthCachePrefix: 'ail_month_cache_',
-        installDismissed: 'ail_install_dismissed'
+        monthCachePrefix: 'ail_month_cache_'
     };
 
     const WEEKDAYS_SHORT_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
@@ -1016,37 +923,31 @@ document.addEventListener('DOMContentLoaded', () => {
     let deferredInstallPrompt = null;
     let editingTarget = null;
     let selectedScheduleDate = '';
-    let noDimaActive = false;
-    let noteDrawerForcedOpen = false;
+    let activeAddMode = 'trip'; // 'trip' | 'meta'
+    let currentDayMeta = { noDima: false, note: '' };
     let calendarState = { year: 2026, month: 12, selectedIso: '', onPick: null };
 
     const globalError = document.getElementById('globalError');
     const weekendWarn = document.getElementById('weekendWarn');
-    const networkStatusPill = document.getElementById('networkStatusPill');
-    const networkStatusText = document.getElementById('networkStatusText');
+    const statusBanner = document.getElementById('statusBanner');
+    const statusBannerText = document.getElementById('statusBannerText');
+    const syncNowBtn = document.getElementById('syncNowBtn');
     const sheetLinkTop = document.getElementById('sheetLinkTop');
-    const tabScheduleBtn = document.getElementById('tabScheduleBtn');
-    const tabAddBtn = document.getElementById('tabAddBtn');
+
     const schedulePanel = document.getElementById('schedulePanel');
     const addPanel = document.getElementById('addPanel');
     const scheduleDateBtn = document.getElementById('scheduleDateBtn');
-    const btnToday = document.getElementById('btnToday');
-    const btnTomorrow = document.getElementById('btnTomorrow');
     const prevDayBtn = document.getElementById('prevDayBtn');
     const nextDayBtn = document.getElementById('nextDayBtn');
     const refreshScheduleBtn = document.getElementById('refreshScheduleBtn');
     const sheetTabBadge = document.getElementById('sheetTabBadge');
     const dayActiveAlerts = document.getElementById('dayActiveAlerts');
-
-    const noDimaToggleBtn = document.getElementById('noDimaToggleBtn');
-    const noteToggleBtn = document.getElementById('noteToggleBtn');
-    const metaNoteDrawer = document.getElementById('metaNoteDrawer');
-    const dayNoteInput = document.getElementById('dayNoteInput');
-    const saveDayMetaBtn = document.getElementById('saveDayMetaBtn');
-    const metaSaveHint = document.getElementById('metaSaveHint');
-
     const scheduleTripsList = document.getElementById('scheduleTripsList');
     const quickAddForDayBtn = document.getElementById('quickAddForDayBtn');
+
+    const backToScheduleBtn = document.getElementById('backToScheduleBtn');
+    const modeTripBtn = document.getElementById('modeTripBtn');
+    const modeMetaBtn = document.getElementById('modeMetaBtn');
 
     const bookingForm = document.getElementById('bookingForm');
     const patientSearch = document.getElementById('patientSearch');
@@ -1058,20 +959,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const newHeaderPreview = document.getElementById('newHeaderPreview');
     const tripsContainer = document.getElementById('tripsContainer');
     const addTripBtn = document.getElementById('addTripBtn');
-    const writeModeSelect = document.getElementById('writeModeSelect');
     const submitBtn = document.getElementById('submitBtn');
+
+    const metaForm = document.getElementById('metaForm');
+    const metaFromInput = document.getElementById('metaFromInput');
+    const metaFromBtn = document.getElementById('metaFromBtn');
+    const metaToInput = document.getElementById('metaToInput');
+    const metaToBtn = document.getElementById('metaToBtn');
+    const metaWeekdaysOnly = document.getElementById('metaWeekdaysOnly');
+    const metaNoDimaAction = document.getElementById('metaNoDimaAction');
+    const metaNoteInput = document.getElementById('metaNoteInput');
+    const metaClearNote = document.getElementById('metaClearNote');
+    const submitMetaBtn = document.getElementById('submitMetaBtn');
 
     const successScreen = document.getElementById('successScreen');
     const viewScheduleAfterSaveBtn = document.getElementById('viewScheduleAfterSaveBtn');
     const newBookingBtn = document.getElementById('newBookingBtn');
 
-    const syncBanner = document.getElementById('syncBanner');
-    const syncBannerText = document.getElementById('syncBannerText');
-    const syncNowBtn = document.getElementById('syncNowBtn');
-    const installBanner = document.getElementById('installBanner');
-    const installText = document.getElementById('installText');
-    const installBtn = document.getElementById('installBtn');
-    const dismissInstallBtn = document.getElementById('dismissInstallBtn');
     const historyPanel = document.getElementById('historyPanel');
     const historyList = document.getElementById('historyList');
     const historyCount = document.getElementById('historyCount');
@@ -1099,6 +1003,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveSettingsBtn = document.getElementById('saveSettingsBtn');
     const resetSettingsBtn = document.getElementById('resetSettingsBtn');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const settingsInstallBox = document.getElementById('settingsInstallBox');
+    const settingsInstallText = document.getElementById('settingsInstallText');
+    const settingsInstallBtn = document.getElementById('settingsInstallBtn');
 
     const toLocalISO = (dateObj) => {
         const y = dateObj.getFullYear();
@@ -1129,33 +1036,30 @@ document.addEventListener('DOMContentLoaded', () => {
         scheduleDateBtn.innerHTML = `<span>${wd}, ${formatDisplayDate(isoStr)}</span>${CAL_ICON_SVG}`;
     };
 
-    const updateMetaUI = (noteText) => {
-        noDimaToggleBtn.classList.toggle('active', noDimaActive);
-        noDimaToggleBtn.setAttribute('aria-pressed', String(noDimaActive));
-        noDimaToggleBtn.textContent = noDimaActive ? 'NO Dima ✓' : 'NO Dima';
+    const setMetaDateField = (inputEl, btnEl, isoStr) => {
+        inputEl.value = isoStr;
+        btnEl.innerHTML = `<span>${formatDisplayDate(isoStr)}</span>${CAL_ICON_SVG}`;
+    };
 
-        const trimmedNote = noteText ? noteText.trim() : '';
-        const hasNote = Boolean(trimmedNote);
-        const showDrawer = noteDrawerForcedOpen;
-        metaNoteDrawer.classList.toggle('visible', showDrawer);
-        noteToggleBtn.classList.toggle('has-note', hasNote);
-        noteToggleBtn.setAttribute('aria-expanded', String(showDrawer));
-        noteToggleBtn.textContent = showDrawer ? 'Chiudi nota' : (hasNote ? 'Modifica nota' : '+ Nota giorno');
-
+    const renderDayAlerts = () => {
         dayActiveAlerts.innerHTML = '';
-        if (noDimaActive) {
-            const c = document.createElement('span');
+        if (currentDayMeta.noDima) {
+            const c = document.createElement('button');
+            c.type = 'button';
             c.className = 'alert-chip alert-chip-danger';
             c.textContent = 'NO Dima';
+            c.addEventListener('click', () => openAddView('meta'));
             dayActiveAlerts.appendChild(c);
         }
-        if (hasNote) {
-            const c = document.createElement('span');
+        if (currentDayMeta.note) {
+            const c = document.createElement('button');
+            c.type = 'button';
             c.className = 'alert-chip alert-chip-info';
-            c.textContent = `Nota: ${trimmedNote}`;
+            c.textContent = `Nota: ${currentDayMeta.note}`;
+            c.addEventListener('click', () => openAddView('meta'));
             dayActiveAlerts.appendChild(c);
         }
-        dayActiveAlerts.classList.toggle('visible', noDimaActive || hasNote);
+        dayActiveAlerts.classList.toggle('visible', currentDayMeta.noDima || Boolean(currentDayMeta.note));
     };
 
     const renderItalianCalendar = () => {
@@ -1332,12 +1236,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const addBtnInline = document.createElement('button');
         addBtnInline.type = 'button';
         addBtnInline.className = 'btn-soft-primary';
-        addBtnInline.textContent = '+ Aggiungi trasporto';
-        addBtnInline.addEventListener('click', () => {
-            tripsContainer.innerHTML = '';
-            createTripRow(selectedScheduleDate || getTomorrowISO(), false);
-            switchTab('add');
-        });
+        addBtnInline.textContent = '+ Aggiungi';
+        addBtnInline.addEventListener('click', () => openAddView('trip'));
         box.appendChild(msg);
         box.appendChild(addBtnInline);
         scheduleTripsList.appendChild(box);
@@ -1347,19 +1247,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const renderScheduleForDate = async (isoDate, forceNetwork = false) => {
         const [year, month, day] = isoDate.split('-').map(Number);
 
-        btnToday.classList.toggle('active', isoDate === getTodayISO());
-        btnTomorrow.classList.toggle('active', isoDate === getTomorrowISO());
-
         scheduleTripsList.innerHTML = '<div class="empty-state">Caricamento dal foglio...</div>';
         quickAddForDayBtn.style.display = 'none';
 
         const monthData = await fetchMonthData(year, month, forceNetwork);
         if (!monthData) {
             sheetTabBadge.textContent = '—';
-            noDimaActive = false;
-            dayNoteInput.value = '';
-            noteDrawerForcedOpen = false;
-            updateMetaUI('');
+            currentDayMeta = { noDima: false, note: '' };
+            renderDayAlerts();
             renderEmptyDayState();
             return;
         }
@@ -1371,12 +1266,11 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPatientSelect(monthData.patients || []);
 
         const dayObj = (monthData.days || []).find((d) => Number(d.day) === day);
-        noDimaActive = Boolean(dayObj && dayObj.noDima);
-        const noteStr = dayObj ? (dayObj.note || '') : '';
-        dayNoteInput.value = noteStr;
-        noteDrawerForcedOpen = false;
-        metaSaveHint.textContent = '';
-        updateMetaUI(noteStr);
+        currentDayMeta = {
+            noDima: Boolean(dayObj && dayObj.noDima),
+            note: dayObj ? String(dayObj.note || '').trim() : ''
+        };
+        renderDayAlerts();
 
         const trips = dayObj && Array.isArray(dayObj.trips) ? [...dayObj.trips] : [];
         trips.sort((a, b) => parseTimeSortKey(a.value) - parseTimeSortKey(b.value));
@@ -1478,7 +1372,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pending = readJson(STORAGE_KEYS.pending, []);
         pending.push({ id, payload, summary });
         writeJson(STORAGE_KEYS.pending, pending);
-        renderSyncBanner();
+        renderStatusBanner();
     };
 
     const flushPendingQueue = async () => {
@@ -1514,17 +1408,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         syncNowBtn.disabled = false;
-        renderSyncBanner();
+        renderStatusBanner();
         renderHistory();
     };
 
-    const renderSyncBanner = () => {
+    const renderStatusBanner = () => {
         const pending = readJson(STORAGE_KEYS.pending, []);
+        const offline = !navigator.onLine;
+
         if (pending.length > 0) {
-            syncBannerText.textContent = `${pending.length} modifiche in attesa di invio al foglio.`;
-            syncBanner.classList.add('visible');
+            statusBannerText.textContent = offline
+                ? `Offline • ${pending.length} modifiche in coda`
+                : `${pending.length} modifiche in attesa di invio al foglio`;
+            syncNowBtn.style.display = offline ? 'none' : 'inline-block';
+            statusBanner.classList.add('visible');
+        } else if (offline) {
+            statusBannerText.textContent = 'Modalità offline — dati salvati in locale';
+            syncNowBtn.style.display = 'none';
+            statusBanner.classList.add('visible');
         } else {
-            syncBanner.classList.remove('visible');
+            statusBanner.classList.remove('visible');
         }
     };
 
@@ -1534,9 +1437,7 @@ document.addEventListener('DOMContentLoaded', () => {
         historyList.innerHTML = '';
         historyPanel.style.display = history.length === 0 ? 'none' : 'block';
 
-        if (history.length === 0) {
-            return;
-        }
+        if (history.length === 0) return;
 
         history.forEach((h) => {
             const div = document.createElement('div');
@@ -1653,26 +1554,47 @@ document.addEventListener('DOMContentLoaded', () => {
         checkWeekendWarning();
     };
 
-    const switchTab = (tabName) => {
+    const setAddMode = (mode) => {
+        activeAddMode = mode;
         showError('');
-        tabScheduleBtn.classList.toggle('active', tabName === 'schedule');
-        tabScheduleBtn.setAttribute('aria-selected', String(tabName === 'schedule'));
-        tabAddBtn.classList.toggle('active', tabName === 'add');
-        tabAddBtn.setAttribute('aria-selected', String(tabName === 'add'));
-        schedulePanel.classList.toggle('active', tabName === 'schedule');
-        addPanel.classList.toggle('active', tabName === 'add');
+        clearInvalid();
+        modeTripBtn.classList.toggle('active', mode === 'trip');
+        modeTripBtn.setAttribute('aria-selected', String(mode === 'trip'));
+        modeMetaBtn.classList.toggle('active', mode === 'meta');
+        modeMetaBtn.setAttribute('aria-selected', String(mode === 'meta'));
+        bookingForm.style.display = mode === 'trip' ? 'block' : 'none';
+        metaForm.style.display = mode === 'meta' ? 'block' : 'none';
     };
 
-    const updateNetworkUI = () => {
-        const online = navigator.onLine;
-        networkStatusPill.classList.toggle('offline', !online);
-        networkStatusText.textContent = online ? 'Online' : 'Offline';
+    const openAddView = (mode = 'trip') => {
+        showError('');
+        clearInvalid();
+        const targetDate = selectedScheduleDate || getTomorrowISO();
+
+        tripsContainer.innerHTML = '';
+        createTripRow(targetDate, false);
+
+        setMetaDateField(metaFromInput, metaFromBtn, targetDate);
+        setMetaDateField(metaToInput, metaToBtn, targetDate);
+        metaNoDimaAction.value = currentDayMeta.noDima ? 'clear' : 'set';
+        metaNoteInput.value = currentDayMeta.note || '';
+        metaClearNote.checked = false;
+
+        setAddMode(mode);
+        schedulePanel.classList.remove('active');
+        addPanel.classList.add('active');
     };
 
-    const updateInstallBanner = () => {
+    const closeAddView = () => {
+        showError('');
+        addPanel.classList.remove('active');
+        schedulePanel.classList.add('active');
+    };
+
+    const updateSettingsInstallUI = () => {
         const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        if (standalone || localStorage.getItem(STORAGE_KEYS.installDismissed) === '1') {
-            installBanner.classList.remove('visible');
+        if (standalone) {
+            settingsInstallBox.style.display = 'none';
             return;
         }
         const ua = navigator.userAgent || '';
@@ -1680,34 +1602,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
 
         if (deferredInstallPrompt) {
-            installText.textContent = "Installa l'app su PC o telefono per aprirla subito.";
-            installBtn.style.display = 'inline-block';
-            installBanner.classList.add('visible');
+            settingsInstallText.textContent = "Puoi installare l'app su questo dispositivo per un accesso rapido.";
+            settingsInstallBtn.style.display = 'block';
+            settingsInstallBox.style.display = 'block';
         } else if (isIOS) {
-            installText.textContent = 'Su iPhone: Condividi → "Aggiungi alla schermata Home".';
-            installBtn.style.display = 'none';
-            installBanner.classList.add('visible');
+            settingsInstallText.textContent = 'Su iPhone/iPad: tocca Condividi → "Aggiungi alla schermata Home".';
+            settingsInstallBtn.style.display = 'none';
+            settingsInstallBox.style.display = 'block';
         } else if (isMacSafari) {
-            installText.textContent = 'Su Mac Safari: File → "Aggiungi al Dock".';
-            installBtn.style.display = 'none';
-            installBanner.classList.add('visible');
+            settingsInstallText.textContent = 'Su Mac Safari: menu File → "Aggiungi al Dock".';
+            settingsInstallBtn.style.display = 'none';
+            settingsInstallBox.style.display = 'block';
         } else {
-            installBanner.classList.remove('visible');
+            settingsInstallBox.style.display = 'none';
         }
     };
 
     // Navigazione calendario
-    tabScheduleBtn.addEventListener('click', () => switchTab('schedule'));
-    tabAddBtn.addEventListener('click', () => switchTab('add'));
-
-    btnToday.addEventListener('click', () => {
-        setScheduleDate(getTodayISO());
-        renderScheduleForDate(selectedScheduleDate);
-    });
-    btnTomorrow.addEventListener('click', () => {
-        setScheduleDate(getTomorrowISO());
-        renderScheduleForDate(selectedScheduleDate);
-    });
     prevDayBtn.addEventListener('click', () => {
         setScheduleDate(addDaysISO(selectedScheduleDate || getTodayISO(), -1));
         renderScheduleForDate(selectedScheduleDate);
@@ -1727,85 +1638,10 @@ document.addEventListener('DOMContentLoaded', () => {
         renderScheduleForDate(selectedScheduleDate, true);
     });
 
-    quickAddForDayBtn.addEventListener('click', () => {
-        tripsContainer.innerHTML = '';
-        createTripRow(selectedScheduleDate || getTomorrowISO(), false);
-        switchTab('add');
-    });
-
-    const saveDayMetadata = async () => {
-        const dateVal = selectedScheduleDate;
-        if (!dateVal) return;
-        showError('');
-        const payload = {
-            action: 'updateDayMeta',
-            date: dateVal,
-            noDima: noDimaActive ? 'X' : '',
-            note: dayNoteInput.value.trim()
-        };
-        saveDayMetaBtn.disabled = true;
-        noDimaToggleBtn.disabled = true;
-        metaSaveHint.textContent = '...';
-        noteDrawerForcedOpen = false;
-        updateMetaUI(payload.note);
-
-        const entryId = `${Date.now()}-meta`;
-        let synced = false;
-        let blockedByServer = false;
-
-        if (navigator.onLine) {
-            try {
-                await postToAppsScript(payload);
-                synced = true;
-            } catch (err) {
-                if (err instanceof ServerError) {
-                    blockedByServer = true;
-                    showError(err.message);
-                }
-                synced = false;
-            }
-        }
-
-        if (!blockedByServer) {
-            if (!synced) {
-                enqueuePending(entryId, payload, `Meta ${dateVal}`);
-            } else {
-                monthDataCache = {};
-                renderScheduleForDate(dateVal, true);
-            }
-
-            recordHistory({
-                id: entryId,
-                title: `${formatDisplayDate(dateVal)} (NO Dima / Note)`,
-                detail: `NO Dima: ${payload.noDima || '—'} | Note: ${payload.note || '—'}`,
-                synced
-            });
-            metaSaveHint.textContent = synced ? 'Salvato ✓' : 'In coda';
-            setTimeout(() => { metaSaveHint.textContent = ''; }, 2000);
-        } else {
-            metaSaveHint.textContent = '';
-        }
-
-        saveDayMetaBtn.disabled = false;
-        noDimaToggleBtn.disabled = false;
-    };
-
-    noDimaToggleBtn.addEventListener('click', () => {
-        noDimaActive = !noDimaActive;
-        saveDayMetadata();
-    });
-    noteToggleBtn.addEventListener('click', () => {
-        noteDrawerForcedOpen = !metaNoteDrawer.classList.contains('visible');
-        updateMetaUI(dayNoteInput.value);
-        if (noteDrawerForcedOpen) dayNoteInput.focus();
-    });
-    saveDayMetaBtn.addEventListener('click', saveDayMetadata);
-    dayNoteInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            saveDayMetadata();
-        }
-    });
+    quickAddForDayBtn.addEventListener('click', () => openAddView('trip'));
+    backToScheduleBtn.addEventListener('click', closeAddView);
+    modeTripBtn.addEventListener('click', () => setAddMode('trip'));
+    modeMetaBtn.addEventListener('click', () => setAddMode('meta'));
 
     patientSearch.addEventListener('input', () => renderPatientSelect());
 
@@ -1826,6 +1662,24 @@ document.addEventListener('DOMContentLoaded', () => {
         createTripRow(selectedScheduleDate || getTomorrowISO(), true);
     });
 
+    metaFromBtn.addEventListener('click', () => {
+        openItalianCalendar(metaFromInput.value || getTomorrowISO(), (pickedIso) => {
+            setMetaDateField(metaFromInput, metaFromBtn, pickedIso);
+            if (!metaToInput.value || metaToInput.value < pickedIso) {
+                setMetaDateField(metaToInput, metaToBtn, pickedIso);
+            }
+        });
+    });
+    metaToBtn.addEventListener('click', () => {
+        openItalianCalendar(metaToInput.value || metaFromInput.value || getTomorrowISO(), (pickedIso) => {
+            setMetaDateField(metaToInput, metaToBtn, pickedIso);
+            if (metaFromInput.value && pickedIso < metaFromInput.value) {
+                setMetaDateField(metaFromInput, metaFromBtn, pickedIso);
+            }
+        });
+    });
+
+    // Submit Trasporto
     bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (isSubmitting) return;
@@ -1853,7 +1707,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const rows = tripsContainer.querySelectorAll('.trip-row');
         const trips = [];
-        const mode = writeModeSelect.value;
 
         for (const row of rows) {
             const dateInp = row.querySelector('.date-input');
@@ -1874,7 +1727,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (!dVal ? dateBtn : timeInp).focus();
                 return;
             }
-            trips.push({ date: dVal, value: combined, mode });
+            trips.push({ date: dVal, value: combined, mode: 'append' });
         }
 
         isSubmitting = true;
@@ -1933,16 +1786,122 @@ document.addEventListener('DOMContentLoaded', () => {
         successScreen.classList.add('active');
     });
 
+    // Submit NO Dima / Nota (singolo giorno o periodo)
+    metaForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        showError('');
+
+        const fromIso = metaFromInput.value;
+        const toIso = metaToInput.value || fromIso;
+        const weekdaysOnly = metaWeekdaysOnly.checked;
+        const noDimaAction = metaNoDimaAction.value;
+        const noteText = metaNoteInput.value.trim();
+        const clearNote = metaClearNote.checked;
+
+        if (!fromIso) {
+            showError('Seleziona almeno una data.');
+            return;
+        }
+        if (noDimaAction === 'keep' && !clearNote && !noteText) {
+            showError('Scegli se impostare/rimuovere NO Dima oppure inserisci una nota.');
+            return;
+        }
+
+        const dates = [];
+        let cursor = fromIso;
+        while (cursor <= toIso && dates.length < MAX_META_RANGE_DAYS) {
+            const [y, m, d] = cursor.split('-').map(Number);
+            const dow = new Date(y, m - 1, d).getDay();
+            if (!weekdaysOnly || (dow !== 0 && dow !== 6)) {
+                dates.push(cursor);
+            }
+            cursor = addDaysISO(cursor, 1);
+        }
+        if (cursor <= toIso) {
+            showError(`Intervallo massimo consentito: ${MAX_META_RANGE_DAYS} giorni.`);
+            return;
+        }
+        if (dates.length === 0) {
+            showError('Nessun giorno feriale nell’intervallo selezionato.');
+            return;
+        }
+
+        isSubmitting = true;
+        submitMetaBtn.disabled = true;
+        submitMetaBtn.textContent = 'Salvataggio...';
+
+        let anyQueued = false;
+        let serverError = '';
+
+        for (let i = 0; i < dates.length; i += 1) {
+            const dt = dates[i];
+            const payload = { action: 'updateDayMeta', date: dt };
+            if (noDimaAction === 'set') payload.noDima = 'X';
+            else if (noDimaAction === 'clear') payload.noDima = '';
+            if (clearNote) payload.note = '';
+            else if (noteText) payload.note = noteText;
+
+            const entryId = `${Date.now()}-meta-${i}`;
+            let synced = false;
+            if (navigator.onLine) {
+                try {
+                    await postToAppsScript(payload);
+                    synced = true;
+                } catch (err) {
+                    if (err instanceof ServerError) {
+                        serverError = err.message;
+                        break;
+                    }
+                    synced = false;
+                }
+            }
+            if (!synced) {
+                anyQueued = true;
+                enqueuePending(entryId, payload, `NO Dima / Nota (${dt})`);
+            }
+        }
+
+        isSubmitting = false;
+        submitMetaBtn.disabled = false;
+        submitMetaBtn.textContent = 'Salva nel Foglio';
+
+        if (serverError) {
+            showError(serverError);
+            return;
+        }
+
+        if (!anyQueued) {
+            monthDataCache = {};
+            setScheduleDate(dates[0]);
+        }
+
+        const rangeLabel = dates.length === 1
+            ? formatDisplayDate(dates[0])
+            : `${formatDisplayDate(dates[0])} – ${formatDisplayDate(dates[dates.length - 1])}`;
+
+        recordHistory({
+            id: `${Date.now()}-meta-summary`,
+            title: `NO Dima / Nota (${rangeLabel})`,
+            detail: `${noDimaAction === 'set' ? 'NO Dima: X' : noDimaAction === 'clear' ? 'NO Dima rimosso' : ''}${clearNote ? ' Nota rimossa' : noteText ? ` Nota: ${noteText}` : ''}`.trim(),
+            synced: !anyQueued
+        });
+
+        document.getElementById('successText').textContent = !anyQueued
+            ? `Aggiornamento salvato per ${dates.length === 1 ? '1 giorno' : `${dates.length} giorni`}.`
+            : 'Connessione assente: modifiche salvate in coda per la sincronizzazione automatica.';
+        successScreen.classList.add('active');
+    });
+
     viewScheduleAfterSaveBtn.addEventListener('click', () => {
         successScreen.classList.remove('active');
-        switchTab('schedule');
+        closeAddView();
         renderScheduleForDate(selectedScheduleDate, true);
     });
 
     newBookingBtn.addEventListener('click', () => {
         successScreen.classList.remove('active');
-        tripsContainer.innerHTML = '';
-        createTripRow(selectedScheduleDate || getTomorrowISO(), false);
+        openAddView(activeAddMode);
         patientSearch.value = '';
         newCognome.value = '';
         newCitta.value = '';
@@ -2018,6 +1977,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openSettingsBtn.addEventListener('click', () => {
         scriptUrlInput.value = getScriptUrl();
         sheetUrlInput.value = getSheetUrl();
+        updateSettingsInstallUI();
         settingsDialog.showModal();
     });
     saveSettingsBtn.addEventListener('click', () => {
@@ -2035,6 +1995,14 @@ document.addEventListener('DOMContentLoaded', () => {
         sheetUrlInput.value = DEFAULT_SHEET_URL;
     });
     closeSettingsBtn.addEventListener('click', () => settingsDialog.close());
+
+    settingsInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        updateSettingsInstallUI();
+    });
 
     // Eventi calendario italiano
     calPrevMonthBtn.addEventListener('click', () => {
@@ -2075,29 +2043,18 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        updateInstallBanner();
+        updateSettingsInstallUI();
     });
     window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
-        installBanner.classList.remove('visible');
-    });
-    installBtn.addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installBanner.classList.remove('visible');
-    });
-    dismissInstallBtn.addEventListener('click', () => {
-        localStorage.setItem(STORAGE_KEYS.installDismissed, '1');
-        installBanner.classList.remove('visible');
+        updateSettingsInstallUI();
     });
 
     window.addEventListener('online', () => {
-        updateNetworkUI();
+        renderStatusBanner();
         flushPendingQueue();
     });
-    window.addEventListener('offline', updateNetworkUI);
+    window.addEventListener('offline', renderStatusBanner);
     syncNowBtn.addEventListener('click', flushPendingQueue);
 
     if ('serviceWorker' in navigator) {
@@ -2108,13 +2065,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Avvio
     updateSheetLink();
-    updateNetworkUI();
-    updateInstallBanner();
+    renderStatusBanner();
     updateNewPatientPreview();
-    renderSyncBanner();
     renderHistory();
     setScheduleDate(getTomorrowISO());
-    createTripRow(getTomorrowISO(), false);
     renderScheduleForDate(selectedScheduleDate);
     flushPendingQueue();
 });
