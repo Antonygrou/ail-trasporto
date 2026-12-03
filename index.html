@@ -698,6 +698,65 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 .btn-cancel { border: 1px solid var(--border); background: #ffffff; color: #333333; }
 .btn-primary-sm { border: none; background: var(--primary); color: #ffffff; }
 
+.date-picker-btn {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+}
+.date-stepper .date-picker-btn { height: 44px; border-radius: 12px; justify-content: center; }
+.date-picker-btn:hover { border-color: var(--primary); }
+.date-picker-btn.is-invalid { border-color: var(--primary); background: #fff8f8; }
+
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.cal-month-label { font-size: 16px; font-weight: 800; color: #111111; }
+.cal-weekdays, .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+.cal-weekdays { margin-bottom: 6px; }
+.cal-weekday {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-light);
+    padding: 4px 0;
+}
+.cal-day {
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: #111111;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cal-day:hover { border-color: var(--primary); }
+.cal-day.is-weekend { background: #fdf2f2; color: #9b2c2c; }
+.cal-day.is-today { border-color: #111111; }
+.cal-day.is-selected { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 800; }
+.cal-empty { height: 40px; }
+
 @media (max-width: 480px) {
     body { background-position: 62% center; background-attachment: scroll; }
     .container { padding: 16px 15px 20px; }
@@ -773,7 +832,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
             </div>
             <div class="date-stepper">
                 <button type="button" class="step-btn" id="prevDayBtn" aria-label="Giorno precedente">◀</button>
-                <input type="date" id="scheduleDateInput" aria-label="Seleziona data" />
+                <button type="button" id="scheduleDateBtn" class="date-picker-btn" aria-haspopup="dialog" aria-label="Seleziona data">—</button>
                 <button type="button" class="step-btn" id="nextDayBtn" aria-label="Giorno successivo">▶</button>
                 <button type="button" class="step-btn" id="refreshScheduleBtn" aria-label="Aggiorna" title="Aggiorna">↻</button>
             </div>
@@ -865,6 +924,30 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     <footer class="footer">AIL Novara • Pannello Operatori</footer>
 </main>
 
+<!-- Calendario italiano -->
+<dialog id="italianCalendarDialog" aria-label="Seleziona data">
+    <div class="cal-header">
+        <button type="button" class="step-btn" id="calPrevMonthBtn" aria-label="Mese precedente" style="width:40px;">◀</button>
+        <div class="cal-month-label" id="calMonthLabel">—</div>
+        <button type="button" class="step-btn" id="calNextMonthBtn" aria-label="Mese successivo" style="width:40px;">▶</button>
+    </div>
+    <div class="cal-weekdays">
+        <div class="cal-weekday">Lun</div>
+        <div class="cal-weekday">Mar</div>
+        <div class="cal-weekday">Mer</div>
+        <div class="cal-weekday">Gio</div>
+        <div class="cal-weekday">Ven</div>
+        <div class="cal-weekday">Sab</div>
+        <div class="cal-weekday">Dom</div>
+    </div>
+    <div class="cal-grid" id="calDaysGrid"></div>
+    <div class="dialog-actions">
+        <button type="button" class="btn-cancel" id="calTodayBtn">Oggi</button>
+        <button type="button" class="btn-cancel" id="calTomorrowBtn">Domani</button>
+        <button type="button" class="btn-primary-sm" id="calCloseBtn">Chiudi</button>
+    </div>
+</dialog>
+
 <!-- Modifica cella esistente -->
 <dialog id="editTripDialog">
     <div class="dialog-title">Modifica cella</div>
@@ -914,6 +997,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const WEEKDAYS_IT = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+    const MONTHS_IT = [
+        'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+        'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
+    ];
 
     class ServerError extends Error {
         constructor(message) {
@@ -941,7 +1028,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabAddBtn = document.getElementById('tabAddBtn');
     const schedulePanel = document.getElementById('schedulePanel');
     const addPanel = document.getElementById('addPanel');
-    const scheduleDateInput = document.getElementById('scheduleDateInput');
+    let selectedScheduleDate = '';
+    let calendarState = { year: 2026, month: 12, selectedIso: '', onPick: null };
+
+    const scheduleDateBtn = document.getElementById('scheduleDateBtn');
+    const italianCalendarDialog = document.getElementById('italianCalendarDialog');
+    const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+    const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+    const calMonthLabel = document.getElementById('calMonthLabel');
+    const calDaysGrid = document.getElementById('calDaysGrid');
+    const calTodayBtn = document.getElementById('calTodayBtn');
+    const calTomorrowBtn = document.getElementById('calTomorrowBtn');
+    const calCloseBtn = document.getElementById('calCloseBtn');
     const btnToday = document.getElementById('btnToday');
     const btnTomorrow = document.getElementById('btnTomorrow');
     const prevDayBtn = document.getElementById('prevDayBtn');
@@ -1016,6 +1114,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const getTodayISO = () => toLocalISO(new Date());
     const getTomorrowISO = () => addDaysISO(getTodayISO(), 1);
+    const formatDisplayDate = (isoStr) => {
+        if (!isoStr) return '—';
+        const [y, m, d] = isoStr.split('-');
+        return `${d}/${m}/${y}`;
+    };
+
+    const setScheduleDate = (isoStr) => {
+        selectedScheduleDate = isoStr;
+        scheduleDateBtn.textContent = `${formatDisplayDate(isoStr)} 🗓️`;
+    };
+
+    const renderItalianCalendar = () => {
+        const { year, month, selectedIso } = calendarState;
+        const todayIso = getTodayISO();
+        calMonthLabel.textContent = `${MONTHS_IT[month - 1]} ${year}`;
+        calDaysGrid.innerHTML = '';
+
+        const firstDay = new Date(year, month - 1, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0 ... Sunday = 6
+        const daysInMonth = new Date(year, month, 0).getDate();
+
+        for (let i = 0; i < startOffset; i += 1) {
+            const empty = document.createElement('div');
+            empty.className = 'cal-empty';
+            calDaysGrid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d += 1) {
+            const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const dow = new Date(year, month - 1, d).getDay();
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cal-day';
+            if (dow === 0 || dow === 6) btn.classList.add('is-weekend');
+            if (iso === todayIso) btn.classList.add('is-today');
+            if (iso === selectedIso) btn.classList.add('is-selected');
+            btn.textContent = String(d);
+            btn.addEventListener('click', () => {
+                const cb = calendarState.onPick;
+                italianCalendarDialog.close();
+                if (cb) cb(iso);
+            });
+            calDaysGrid.appendChild(btn);
+        }
+    };
+
+    const openItalianCalendar = (initialIso, onPick) => {
+        const base = initialIso || getTomorrowISO();
+        const [y, m] = base.split('-').map(Number);
+        calendarState = { year: y, month: m, selectedIso: base, onPick };
+        renderItalianCalendar();
+        italianCalendarDialog.showModal();
+    };
 
     const showError = (msg) => {
         if (!msg) {
@@ -1303,7 +1454,7 @@ document.addEventListener('DOMContentLoaded', () => {
             );
             writeJson(STORAGE_KEYS.history, updatedHistory);
             monthDataCache = {};
-            renderScheduleForDate(scheduleDateInput.value, true);
+            renderScheduleForDate(selectedScheduleDate, true);
         }
 
         syncNowBtn.disabled = false;
@@ -1391,7 +1542,8 @@ document.addEventListener('DOMContentLoaded', () => {
         row.innerHTML = `
             <div>
                 <label class="inner-label" for="${dId}">Data 🗓️</label>
-                <input type="date" id="${dId}" class="date-input" value="${defaultDate}" required />
+                <input type="hidden" class="date-input" value="${defaultDate}" />
+                <button type="button" id="${dId}" class="date-picker-btn date-trigger" aria-haspopup="dialog">${formatDisplayDate(defaultDate)} <span>🗓️</span></button>
             </div>
             <div>
                 <label class="inner-label" for="${tId}">Ora ⏰</label>
@@ -1404,20 +1556,23 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         const dateInp = row.querySelector('.date-input');
+        const dateBtn = row.querySelector('.date-trigger');
         const timeInp = row.querySelector('.time-input');
         const noteInp = row.querySelector('.note-input');
 
-        dateInp.addEventListener('change', async () => {
-            dateInp.classList.remove('is-invalid');
-            showError('');
-            checkWeekendWarning();
-            if (dateInp.value) {
-                const [y, m] = dateInp.value.split('-').map(Number);
+        dateBtn.addEventListener('click', () => {
+            openItalianCalendar(dateInp.value || getTomorrowISO(), async (pickedIso) => {
+                dateInp.value = pickedIso;
+                dateBtn.innerHTML = `${formatDisplayDate(pickedIso)} <span>🗓️</span>`;
+                dateBtn.classList.remove('is-invalid');
+                showError('');
+                checkWeekendWarning();
+                const [y, m] = pickedIso.split('-').map(Number);
                 const monthData = await fetchMonthData(y, m, false);
                 if (monthData && Array.isArray(monthData.patients)) {
                     renderPatientSelect(monthData.patients);
                 }
-            }
+            });
         });
         [timeInp, noteInp].forEach((inp) => {
             inp.addEventListener('input', () => {
@@ -1493,37 +1648,40 @@ document.addEventListener('DOMContentLoaded', () => {
     tabAddBtn.addEventListener('click', () => switchTab('add'));
 
     btnToday.addEventListener('click', () => {
-        scheduleDateInput.value = getTodayISO();
-        renderScheduleForDate(scheduleDateInput.value);
+        setScheduleDate(getTodayISO());
+        renderScheduleForDate(selectedScheduleDate);
     });
     btnTomorrow.addEventListener('click', () => {
-        scheduleDateInput.value = getTomorrowISO();
-        renderScheduleForDate(scheduleDateInput.value);
+        setScheduleDate(getTomorrowISO());
+        renderScheduleForDate(selectedScheduleDate);
     });
     prevDayBtn.addEventListener('click', () => {
-        scheduleDateInput.value = addDaysISO(scheduleDateInput.value || getTodayISO(), -1);
-        renderScheduleForDate(scheduleDateInput.value);
+        setScheduleDate(addDaysISO(selectedScheduleDate || getTodayISO(), -1));
+        renderScheduleForDate(selectedScheduleDate);
     });
     nextDayBtn.addEventListener('click', () => {
-        scheduleDateInput.value = addDaysISO(scheduleDateInput.value || getTodayISO(), 1);
-        renderScheduleForDate(scheduleDateInput.value);
+        setScheduleDate(addDaysISO(selectedScheduleDate || getTodayISO(), 1));
+        renderScheduleForDate(selectedScheduleDate);
     });
-    scheduleDateInput.addEventListener('change', () => {
-        if (scheduleDateInput.value) renderScheduleForDate(scheduleDateInput.value);
+    scheduleDateBtn.addEventListener('click', () => {
+        openItalianCalendar(selectedScheduleDate || getTomorrowISO(), (pickedIso) => {
+            setScheduleDate(pickedIso);
+            renderScheduleForDate(selectedScheduleDate);
+        });
     });
     refreshScheduleBtn.addEventListener('click', () => {
         monthDataCache = {};
-        renderScheduleForDate(scheduleDateInput.value, true);
+        renderScheduleForDate(selectedScheduleDate, true);
     });
 
     quickAddForDayBtn.addEventListener('click', () => {
         tripsContainer.innerHTML = '';
-        createTripRow(scheduleDateInput.value || getTomorrowISO(), false);
+        createTripRow(selectedScheduleDate || getTomorrowISO(), false);
         switchTab('add');
     });
 
     const saveDayMetadata = async () => {
-        const dateVal = scheduleDateInput.value;
+        const dateVal = selectedScheduleDate;
         if (!dateVal) return;
         showError('');
         const payload = {
@@ -1597,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     addTripBtn.addEventListener('click', () => {
-        createTripRow(scheduleDateInput.value || getTomorrowISO(), true);
+        createTripRow(selectedScheduleDate || getTomorrowISO(), true);
     });
 
     bookingForm.addEventListener('submit', async (e) => {
@@ -1631,6 +1789,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (const row of rows) {
             const dateInp = row.querySelector('.date-input');
+            const dateBtn = row.querySelector('.date-trigger');
             const timeInp = row.querySelector('.time-input');
             const noteInp = row.querySelector('.note-input');
             const dVal = dateInp.value;
@@ -1638,13 +1797,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const noteVal = noteInp.value.trim();
             const combined = [timeVal, noteVal].filter(Boolean).join(' ');
             if (!dVal || !combined) {
-                if (!dVal) dateInp.classList.add('is-invalid');
+                if (!dVal) dateBtn.classList.add('is-invalid');
                 if (!combined) {
                     timeInp.classList.add('is-invalid');
                     noteInp.classList.add('is-invalid');
                 }
                 showError('Inserisci una data e almeno un orario o un testo per ogni riga.');
-                (!dVal ? dateInp : timeInp).focus();
+                (!dVal ? dateBtn : timeInp).focus();
                 return;
             }
             trips.push({ date: dVal, value: combined, mode });
@@ -1690,7 +1849,7 @@ document.addEventListener('DOMContentLoaded', () => {
             enqueuePending(entryId, payload, patientHeader);
         } else {
             monthDataCache = {};
-            if (trips[0]) scheduleDateInput.value = trips[0].date;
+            if (trips[0]) setScheduleDate(trips[0].date);
         }
 
         recordHistory({
@@ -1709,13 +1868,13 @@ document.addEventListener('DOMContentLoaded', () => {
     viewScheduleAfterSaveBtn.addEventListener('click', () => {
         successScreen.classList.remove('active');
         switchTab('schedule');
-        renderScheduleForDate(scheduleDateInput.value, true);
+        renderScheduleForDate(selectedScheduleDate, true);
     });
 
     newBookingBtn.addEventListener('click', () => {
         successScreen.classList.remove('active');
         tripsContainer.innerHTML = '';
-        createTripRow(scheduleDateInput.value || getTomorrowISO(), false);
+        createTripRow(selectedScheduleDate || getTomorrowISO(), false);
         patientSearch.value = '';
         newCognome.value = '';
         newCitta.value = '';
@@ -1774,7 +1933,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         editTripDialog.close();
         editingTarget = null;
-        renderScheduleForDate(scheduleDateInput.value, synced);
+        renderScheduleForDate(selectedScheduleDate, synced);
     };
 
     saveEditBtn.addEventListener('click', () => submitCellEdit(editCellValueInput.value));
@@ -1799,7 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
         monthDataCache = {};
         updateSheetLink();
         settingsDialog.close();
-        renderScheduleForDate(scheduleDateInput.value, true);
+        renderScheduleForDate(selectedScheduleDate, true);
     });
     resetSettingsBtn.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEYS.scriptUrl);
@@ -1809,7 +1968,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     closeSettingsBtn.addEventListener('click', () => settingsDialog.close());
 
-    [editTripDialog, settingsDialog].forEach((dlg) => {
+    // Eventi calendario italiano
+    calPrevMonthBtn.addEventListener('click', () => {
+        calendarState.month -= 1;
+        if (calendarState.month < 1) {
+            calendarState.month = 12;
+            calendarState.year -= 1;
+        }
+        renderItalianCalendar();
+    });
+    calNextMonthBtn.addEventListener('click', () => {
+        calendarState.month += 1;
+        if (calendarState.month > 12) {
+            calendarState.month = 1;
+            calendarState.year += 1;
+        }
+        renderItalianCalendar();
+    });
+    calTodayBtn.addEventListener('click', () => {
+        const cb = calendarState.onPick;
+        italianCalendarDialog.close();
+        if (cb) cb(getTodayISO());
+    });
+    calTomorrowBtn.addEventListener('click', () => {
+        const cb = calendarState.onPick;
+        italianCalendarDialog.close();
+        if (cb) cb(getTomorrowISO());
+    });
+    calCloseBtn.addEventListener('click', () => italianCalendarDialog.close());
+
+    [italianCalendarDialog, editTripDialog, settingsDialog].forEach((dlg) => {
         dlg.addEventListener('click', (e) => {
             if (e.target === dlg) dlg.close();
         });
@@ -1857,9 +2045,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateNewPatientPreview();
     renderSyncBanner();
     renderHistory();
-    scheduleDateInput.value = getTomorrowISO();
+    setScheduleDate(getTomorrowISO());
     createTripRow(getTomorrowISO(), false);
-    renderScheduleForDate(scheduleDateInput.value);
+    renderScheduleForDate(selectedScheduleDate);
     flushPendingQueue();
 });
 </script>

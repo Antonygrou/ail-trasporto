@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ail-trasporto-v3';
+const CACHE_NAME = 'ail-trasporto-v4';
 const APP_SHELL = [
   './',
   './index.html',
