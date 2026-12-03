@@ -3,378 +3,1864 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>AIL Novara - Prenotazione Trasporto</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>AIL Novara - Gestione Trasporti</title>
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#d32f2f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AIL Trasporto" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
-:root{
-    --primary:#d32f2f;
-    --primary-dark:#b71c1c;
-    --green:#25D366;
-    --green-dark:#128C7E;
-    --text:#111111;
-    --text-light:#555555;
-    --radius:28px;
-    --shadow: 0 24px 60px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.4);
+:root {
+    --primary: #d32f2f;
+    --primary-dark: #b71c1c;
+    --primary-soft: #ffebee;
+    --green: #2e7d32;
+    --green-soft: #e8f5e9;
+    --amber-bg: #fff8e1;
+    --amber-text: #8d5b00;
+    --amber-border: #ffe082;
+    --surface: #ffffff;
+    --surface-muted: #f6f7f9;
+    --text: #111111;
+    --text-light: #555555;
+    --border: rgba(0, 0, 0, 0.12);
+    --radius: 26px;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-*{ margin:0; padding:0; box-sizing:border-box; }
-html{ -webkit-tap-highlight-color:transparent; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; }
 
-body{
-    font-family:'Inter',sans-serif;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow-x:hidden;
-    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-    background: linear-gradient(rgba(0,0,0,0.34), rgba(0,0,0,0.34)), url('background.jpg');
-    background-size:cover;
-    background-position:center center;
-    background-repeat:no-repeat;
-    color:var(--text);
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    background: linear-gradient(rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.34)), url('background.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text);
 }
 
-.container{
-    width:100%;
-    max-width:500px;
-    background: rgba(255, 255, 255, 0.94);
-    border:1px solid rgba(255,255,255,0.22);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-radius:var(--radius);
-    padding:28px;
-    box-shadow:var(--shadow);
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: auto 0;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--radius);
+    padding: 20px 22px 24px;
+    box-shadow: var(--shadow);
     position: relative;
+    overflow: hidden;
 }
 
-.header{ text-align:center; margin-bottom:24px; }
-.logo{ width:130px; max-width:100%; margin-bottom:14px; }
-h1{ font-size:28px; font-weight:800; letter-spacing:-0.7px; color:var(--primary); }
-.subtitle{ margin-top:4px; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#111111; }
-
-.info-box{
-    background:#ffebee; border-left:4px solid var(--primary); border-radius:18px; padding:15px; margin-bottom:24px; font-size:13px; line-height:1.5; color:var(--primary-dark); font-weight:600;
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
-.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.form-group{ margin-bottom:16px; width:100%; }
-.inner-label{ display:block; margin-bottom:7px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#111111; }
-
-input, button{ font-size:16px; }
-input{
-    width:100%; height:54px; border:1px solid rgba(0,0,0,0.15); border-radius:16px; padding:0 16px; font-size:16px; font-weight:500; color:var(--text); background:#ffffff; appearance:none; -webkit-appearance:none; transition:all .2s ease;
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--green-soft);
+    color: var(--green);
 }
-input::placeholder{ color:#8a8a8a; }
-input:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px rgba(211,47,47,0.14); background:white; }
+.status-pill.offline { background: var(--amber-bg); color: var(--amber-text); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
-.trip-row{
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background:rgba(0, 0, 0, 0.03); border:1px solid rgba(0, 0, 0, 0.08); border-radius:18px; padding:14px; margin-bottom:14px;
+.icon-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #333333;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
-.trip-field{ display:flex; flex-direction:column; min-width:0; }
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-.btn-add-date{
-    width:100%; border:1px dashed var(--primary); background:rgba(211,47,47,0.08); color:var(--primary); border-radius:14px; padding:14px; margin-top:2px; margin-bottom:14px; font-size:13px; font-weight:700; cursor:pointer;
+.banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+.banner.visible { display: flex; }
+.install-banner { background: var(--surface-muted); border: 1px solid var(--border); color: #222222; }
+.sync-banner { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); font-weight: 600; }
+
+.btn-install {
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.btn-dismiss {
+    border: none;
+    background: transparent;
+    color: #666666;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+.btn-sync-now {
+    border: none;
+    background: #8d5b00;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-.btn-remove-date{
-    grid-column: span 2; width:100%; height:40px; border:none; border-radius:12px; background:var(--primary); color:white; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; display:flex; justify-content:center; align-items:center; margin-top:4px;
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo { width: 92px; height: auto; flex-shrink: 0; }
+.brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; color: var(--primary); line-height: 1.1; }
+.brand-text p { font-size: 12px; font-weight: 600; color: var(--text-light); margin-top: 2px; }
+
+.btn-sheet-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-sheet-top:hover { border-color: var(--green); background: #f3faf4; }
+
+.nav-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.06);
+    padding: 4px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+.nav-tab {
+    border: none;
+    background: transparent;
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.nav-tab.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.btn-submit{
-    width:100%; margin-top:10px; border:none; border-radius:18px; background:var(--green); color:white; height:58px; font-size:17px; font-weight:700; cursor:pointer; box-shadow:0 10px 24px rgba(37,211,102,0.32);
-}
-.btn-submit:hover{ background:var(--green-dark); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
-.footer{ margin-top:18px; text-align:center; font-size:12px; font-weight:600; color:rgba(0,0,0,0.65); }
+.form-error {
+    display: none;
+    background: #fdecea;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+    border-radius: 14px;
+    padding: 10px 13px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.form-error.visible { display: block; }
+
+.form-warn {
+    display: none;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-text);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.form-warn.visible { display: block; }
+
+.date-nav-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+.quick-days-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.quick-day-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.pill-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #222222;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+.sheet-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.date-stepper {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px 44px;
+    gap: 8px;
+    align-items: center;
+}
+.step-btn {
+    height: 44px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #222222;
+}
+.step-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.day-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+}
+.day-title { font-size: 17px; font-weight: 800; color: #111111; text-transform: capitalize; }
+.trip-count-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.day-meta-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.day-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.nodima-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    user-select: none;
+}
+.nodima-toggle.active {
+    background: #fdecea;
+    border-color: #f5c2c7;
+    color: var(--primary-dark);
+}
+.nodima-toggle input { width: auto; height: auto; accent-color: var(--primary); }
+
+.meta-note-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+}
+.meta-note-row input { height: 42px; border-radius: 12px; font-size: 14.5px; }
+.btn-save-meta {
+    height: 42px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 12px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-save-meta:disabled { opacity: 0.6; cursor: wait; }
+
+.trips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.schedule-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 16px;
+    padding: 12px 14px;
+}
+.schedule-card-main { min-width: 0; flex: 1; }
+.schedule-time {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+.schedule-patient {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    word-break: break-word;
+}
+.schedule-sub {
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+.schedule-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.btn-card-action {
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: #222222;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-card-action:hover { border-color: var(--primary); color: var(--primary); }
+
+.empty-state {
+    text-align: center;
+    padding: 26px 16px;
+    background: var(--surface-muted);
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    width: 100%;
+    border: 1px dashed var(--primary);
+    background: rgba(211, 47, 47, 0.07);
+    color: var(--primary);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-group { margin-bottom: 14px; width: 100%; }
+.inner-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #222222;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+input, select, button { font-family: inherit; font-size: 16px; }
+input, select {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    background: #ffffff;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.13);
+}
+input.is-invalid, select.is-invalid {
+    border-color: var(--primary);
+    background: #fff8f8;
+}
+
+.new-patient-box {
+    display: none;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 14px;
+}
+.new-patient-box.visible { display: block; }
+.header-preview {
+    font-size: 12.5px;
+    color: var(--text-light);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-top: 4px;
+}
+
+.trip-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+.trip-field-full { grid-column: span 2; }
+.btn-remove-date {
+    grid-column: span 2;
+    width: 100%;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.mode-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mode-row select { width: auto; height: 36px; font-size: 13.5px; padding: 0 10px; border-radius: 10px; }
+
+.btn-submit {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    background: var(--primary);
+    color: #ffffff;
+    height: 54px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(211, 47, 47, 0.28);
+}
+.btn-submit:hover { background: var(--primary-dark); }
+.btn-submit:disabled { opacity: 0.65; cursor: wait; }
+
+details.history-panel {
+    margin-top: 14px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+details.history-panel summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #333333;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+details.history-panel summary::-webkit-details-marker { display: none; }
+.history-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.history-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+.history-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+.badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+.badge-ok { background: var(--green-soft); color: var(--green); }
+.badge-pending { background: var(--amber-bg); color: var(--amber-text); }
+
+.footer {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.6);
+}
 
 .success-screen {
-    position: absolute; top:0; left:0; width:100%; height:100%; background:#ffffff; border-radius:var(--radius); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px; text-align:center; opacity:0; pointer-events:none; transition: opacity 0.4s ease; z-index: 10;
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 20;
 }
-.success-screen.active { opacity:1; pointer-events:auto; }
-.success-icon { width:80px; height:80px; background:#e8f5e9; color:var(--green); border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:42px; font-weight:bold; margin-bottom:20px; }
-.success-title { font-size:24px; font-weight:800; color:#2e7d32; margin-bottom:10px; }
-.success-text { font-size:15px; font-weight:600; color:#555555; line-height:1.5; }
+.success-screen.active { opacity: 1; pointer-events: auto; }
+.success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+.success-title { font-size: 21px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.success-text { font-size: 14.5px; color: #444444; line-height: 1.5; margin-bottom: 20px; max-width: 380px; }
+.success-actions { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
+.btn-secondary {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #222222;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
 
-@media (max-width:480px){
-    body{ background-position:62% center; }
-    .container{ padding:22px; }
-    .grid-2{ grid-template-columns:1fr; gap:0; }
-    .trip-row{ grid-template-columns: 1fr 1fr; gap: 12px; }
+dialog {
+    margin: auto;
+    width: min(92vw, 440px);
+    border: none;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    background: #ffffff;
+    color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); }
+.dialog-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 14px; }
+.dialog-actions button { flex: 1; height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.dialog-actions button:disabled { opacity: 0.6; cursor: wait; }
+.btn-danger-outline { border: 1px solid #f5c2c7; background: #fdecea; color: #842029; }
+.btn-cancel { border: 1px solid var(--border); background: #ffffff; color: #333333; }
+.btn-primary-sm { border: none; background: var(--primary); color: #ffffff; }
+
+@media (max-width: 480px) {
+    body { background-position: 62% center; background-attachment: scroll; }
+    .container { padding: 16px 15px 20px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .trip-row { grid-template-columns: 1fr 1fr; }
+    .date-stepper { grid-template-columns: 40px 1fr 40px 40px; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
-    <div class="success-screen" id="successScreen">
-        <div class="success-icon">✓</div>
-        <div class="success-title" id="successTitle">Inviato con successo!</div>
-        <div class="success-text" id="successText">I dettagli sono stati salvati. Adesso si aprirà WhatsApp per confermare l'invio.</div>
+<main class="container">
+    <div class="success-screen" id="successScreen" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <div class="success-title" id="successTitle">Salvato!</div>
+        <div class="success-text" id="successText"></div>
+        <div class="success-actions">
+            <button type="button" class="btn-submit" id="viewScheduleAfterSaveBtn">Vedi calendario</button>
+            <button type="button" class="btn-secondary" id="newBookingBtn">Nuova registrazione</button>
+        </div>
     </div>
 
-    <div class="header">
-        <img src="logo.png" alt="AIL Logo" class="logo" />
-        <h1 id="lang-title">AIL Novara</h1>
-        <p class="subtitle" id="lang-subtitle">Prenotazione Orario di Trasporto</p>
+    <div class="top-bar">
+        <div class="status-pill" id="networkStatusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="networkStatusText">Online</span>
+        </div>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Impostazioni" title="Impostazioni">⚙️</button>
     </div>
 
-    <div class="info-box" id="lang-infobox">
-        <strong>Servizio Trasporto:</strong> Compila i campi richiesti. I dettagli verranno aperti direttamente su WhatsApp.
+    <div class="banner install-banner" id="installBanner">
+        <span id="installText"></span>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button type="button" class="btn-install" id="installBtn" style="display:none;">Installa</button>
+            <button type="button" class="btn-dismiss" id="dismissInstallBtn" aria-label="Chiudi">×</button>
+        </div>
     </div>
 
-    <div class="form-mock">
-        <div class="grid-2">
-            <div class="form-group">
-                <label class="inner-label" for="cognome" id="lang-cognome">Cognome</label>
-                <input type="text" id="cognome" placeholder="Es. Rossi" required />
+    <div class="banner sync-banner" id="syncBanner">
+        <span id="syncBannerText"></span>
+        <button type="button" class="btn-sync-now" id="syncNowBtn">Sincronizza</button>
+    </div>
+
+    <header class="header">
+        <div class="brand-row">
+            <img src="logo.png" alt="AIL Novara VCO" class="logo" width="92" height="30" />
+            <div class="brand-text">
+                <h1>AIL Novara</h1>
+                <p>Gestione Trasporti</p>
             </div>
-            <div class="form-group">
-                <label class="inner-label" for="nome" id="lang-nome">Nome</label>
-                <input type="text" id="nome" placeholder="Es. Giulio" required />
+        </div>
+        <a id="sheetLinkTop" class="btn-sheet-top" href="#" target="_blank" rel="noopener noreferrer">
+            📊 <span>Tabella</span>
+        </a>
+    </header>
+
+    <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" id="tabScheduleBtn" role="tab" aria-selected="true">📅 Calendario</button>
+        <button type="button" class="nav-tab" id="tabAddBtn" role="tab" aria-selected="false">➕ Nuovo</button>
+    </div>
+
+    <div class="form-error" id="globalError" role="alert" aria-live="polite"></div>
+
+    <!-- TAB 1: CALENDARIO -->
+    <section class="tab-panel active" id="schedulePanel" role="tabpanel">
+        <div class="date-nav-bar">
+            <div class="quick-days-row">
+                <div class="quick-day-pills">
+                    <button type="button" class="pill-btn" id="btnToday">Oggi</button>
+                    <button type="button" class="pill-btn" id="btnTomorrow">Domani</button>
+                </div>
+                <span class="sheet-badge" id="sheetTabBadge">—</span>
+            </div>
+            <div class="date-stepper">
+                <button type="button" class="step-btn" id="prevDayBtn" aria-label="Giorno precedente">◀</button>
+                <input type="date" id="scheduleDateInput" aria-label="Seleziona data" />
+                <button type="button" class="step-btn" id="nextDayBtn" aria-label="Giorno successivo">▶</button>
+                <button type="button" class="step-btn" id="refreshScheduleBtn" aria-label="Aggiorna" title="Aggiorna">↻</button>
             </div>
         </div>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label class="inner-label" for="citta" id="lang-citta">Città</label>
-                <input type="text" id="citta" placeholder="Es. Novara" required />
+        <div class="day-summary-header">
+            <div class="day-title" id="selectedDayTitle">—</div>
+            <span class="trip-count-badge" id="dayTripCount">0</span>
+        </div>
+
+        <div class="day-meta-card" id="dayMetaCard">
+            <div class="day-meta-top">
+                <label class="nodima-toggle" id="noDimaLabel">
+                    <input type="checkbox" id="noDimaCheckbox" />
+                    <span>🚫 NO Dima</span>
+                </label>
+                <span id="metaSaveHint" style="font-size:12px;color:var(--text-light);font-weight:600;"></span>
             </div>
-            <div class="form-group">
-                <label class="inner-label" for="indirizzo" id="lang-indirizzo">Via e Civico</label>
-                <input type="text" id="indirizzo" placeholder="Es. Via Verga 12" required />
+            <div class="meta-note-row">
+                <input type="text" id="dayNoteInput" placeholder="Nota del giorno (Note)..." aria-label="Nota del giorno" />
+                <button type="button" class="btn-save-meta" id="saveDayMetaBtn">Salva</button>
             </div>
         </div>
 
-        <div class="form-group">
-            <label class="inner-label" for="note" id="lang-note">Note aggiuntive (Opzionale)</label>
-            <input type="text" id="note" placeholder="Es. sedia a rotelle, accompagnatore..." />
-        </div>
+        <div class="trips-list" id="scheduleTripsList"></div>
 
-        <div class="form-group">
-            <label class="inner-label" id="lang-title-trips">Date e Orari Trasporti</label>
-            <div id="tripsContainer">
-                <div class="trip-row">
-                    <div class="trip-field">
-                        <label class="inner-label lang-row-data" style="font-size:10px;color:var(--text-light)">Data 🗓️</label>
-                        <input type="date" class="date-input" required />
+        <button type="button" class="btn-outline-primary" id="quickAddForDayBtn">+ Aggiungi trasporto per questo giorno</button>
+    </section>
+
+    <!-- TAB 2: NUOVO TRASPORTO -->
+    <section class="tab-panel" id="addPanel" role="tabpanel">
+        <form id="bookingForm" novalidate>
+            <div class="form-group">
+                <label class="inner-label" for="patientSearch">Cerca paziente nel foglio</label>
+                <input type="search" id="patientSearch" placeholder="Scrivi cognome o città..." />
+            </div>
+
+            <div class="form-group">
+                <label class="inner-label" for="patientSelect">Paziente</label>
+                <select id="patientSelect" required></select>
+            </div>
+
+            <div class="new-patient-box" id="newPatientBox">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="inner-label" for="newCognome">Cognome</label>
+                        <input type="text" id="newCognome" placeholder="Es. Rossi" />
                     </div>
-                    <div class="trip-field">
-                        <label class="inner-label lang-row-ora" style="font-size:10px;color:var(--text-light)">Ora ⏰</label>
-                        <input type="time" class="time-input" required />
+                    <div class="form-group">
+                        <label class="inner-label" for="newCitta">Città</label>
+                        <input type="text" id="newCitta" placeholder="Es. Novara" />
                     </div>
                 </div>
+                <div class="form-group" style="margin-bottom:6px;">
+                    <label class="inner-label" for="newFixedNote">Nota fissa nell’intestazione (opzionale)</label>
+                    <input type="text" id="newFixedNote" placeholder="Es. carrozzina, sono 2..." />
+                </div>
+                <div class="header-preview" id="newHeaderPreview">Colonna: —</div>
             </div>
-            <button type="button" class="btn-add-date" id="addTripBtn">+ Aggiungi un altro giorno (Max 5)</button>
-        </div>
 
-        <button type="button" class="btn-submit" id="submitBtn">Apri su WhatsApp</button>
-        <div class="footer">AIL Novara • Trasporto Pazienti</div>
+            <div class="form-warn" id="weekendWarn"></div>
+
+            <div class="form-group">
+                <span class="inner-label">Date e orari / dettagli trasporti</span>
+                <div id="tripsContainer"></div>
+                <button type="button" class="btn-outline-primary" id="addTripBtn">+ Aggiungi un altro giorno (Max 5)</button>
+            </div>
+
+            <div class="mode-row">
+                <span>Se la cella ha già un valore:</span>
+                <select id="writeModeSelect" aria-label="Modalità di scrittura">
+                    <option value="append">Aggiungi con « / »</option>
+                    <option value="replace">Sostituisci cella</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Salva nella Tabella</button>
+        </form>
+    </section>
+
+    <details class="history-panel" id="historyPanel">
+        <summary>
+            <span>Registro locale (ultime operazioni)</span>
+            <span id="historyCount">0</span>
+        </summary>
+        <div class="history-list" id="historyList"></div>
+    </details>
+
+    <footer class="footer">AIL Novara • Pannello Operatori</footer>
+</main>
+
+<!-- Modifica cella esistente -->
+<dialog id="editTripDialog">
+    <div class="dialog-title">Modifica cella</div>
+    <div id="editDialogPatient" style="font-size:13.5px;font-weight:700;color:var(--text-light);margin-bottom:10px;"></div>
+    <div class="form-group" style="margin-bottom:0;">
+        <label class="inner-label" for="editCellValueInput">Valore cella (orario / nota)</label>
+        <input type="text" id="editCellValueInput" placeholder="Es. 08:30 oppure 08:30 con badante" />
     </div>
-</div>
+    <div class="dialog-actions">
+        <button type="button" class="btn-danger-outline" id="clearCellBtn">Svuota</button>
+        <button type="button" class="btn-cancel" id="cancelEditBtn">Annulla</button>
+        <button type="button" class="btn-primary-sm" id="saveEditBtn">Salva</button>
+    </div>
+</dialog>
+
+<!-- Impostazioni connessione -->
+<dialog id="settingsDialog">
+    <div class="dialog-title">Impostazioni connessione</div>
+    <div class="form-group">
+        <label class="inner-label" for="scriptUrlInput">Google Apps Script URL (/exec)</label>
+        <input type="url" id="scriptUrlInput" />
+    </div>
+    <div class="form-group" style="margin-bottom:4px;">
+        <label class="inner-label" for="sheetUrlInput">Google Foglio URL</label>
+        <input type="url" id="sheetUrlInput" />
+    </div>
+    <div class="dialog-actions">
+        <button type="button" class="btn-cancel" id="resetSettingsBtn">Ripristina</button>
+        <button type="button" class="btn-cancel" id="closeSettingsBtn">Chiudi</button>
+        <button type="button" class="btn-primary-sm" id="saveSettingsBtn">Salva</button>
+    </div>
+</dialog>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const MAX_TRIPS = 5;
-    const WHATSAPP_NUMBER = '393792857328';
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTP8-DmS7qZo7Ok2yFVLiIEXV_XWUtiLjlvtr1-7jpzOhfUgormGsITvD-4ex8KLb4Hg/exec';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuBRRH8Hm3sZ4F56baU5YrPXVV3S9vaEuy53i5wJoMPgjF7N5JEx-jmeHSkbZRfqwV/exec';
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1E68CgHS_0EgLk7XfAIj4qtOq0AA001KOi279iuhjHHw/edit';
 
-    const translations = {
-        uk: {
-            subtitle: "Бронювання часу транспортування",
-            infobox: "<strong>Служба транспорту:</strong> Заповніть необхідні поля. Деталі будуть відкриті безпосередньо у WhatsApp.",
-            cognome: "Прізвище", nome: "Ім'я", citta: "Місто", indirizzo: "Вулиця та номер будинку", note: "Додаткові примітки (Необов'язково)",
-            titleTrips: "Дати та час поїздок", rowData: "Data 🗓️", rowOra: "Ora ⏰", btnAdd: "+ Додати інший день (Макс 5)",
-            btnSubmit: "Відкрити у WhatsApp", btnRemove: "Видалити цей день", alertFill: "Будь ласка, заповніть усі необхідні поля.",
-            alertDates: "Будь ласка, встановіть дату та час для всіх доданих днів.", alertWeekend: "Увага: у суботу та неділю служба транспортування не працює. Будь ласка, оберіть будній день.",
-            successTitle: "Заявку успішно створено!", successText: "Дані записані в таблицю. Зараз відкриється WhatsApp для фінального підтвердження диспетчеру."
-        },
-        it: {
-            subtitle: "Prenotazione Orario di Trasporto",
-            infobox: "<strong>Servizio Trasporto:</strong> Compila i campi richiesti. I dettagli verranno aperti direttamente su WhatsApp.",
-            cognome: "Cognome", nome: "Nome", citta: "Città", indirizzo: "Via e Civico", note: "Note aggiuntive (Opzionale)",
-            titleTrips: "Date e Orari Trasporti", rowData: "Data 🗓️", rowOra: "Ora ⏰", btnAdd: "+ Aggiungi un altro giorno (Max 5)",
-            btnSubmit: "Apri su WhatsApp", btnRemove: "Elimina questo giorno", alertFill: "Per favore, compila tutti i campi richiesti.",
-            alertDates: "Per favore, imposta data e ora per tutti i giorni aggiunti.", alertWeekend: "Servizio non disponibile nei fine settimana (Sabato e Domenica). Scegli un giorno feriale.",
-            successTitle: "Inviato con successo!", successText: "I dettagli sono stati salvati. Adesso si aprirà WhatsApp per confermare l'invio."
-        }
+    const STORAGE_KEYS = {
+        scriptUrl: 'ail_script_url_v2',
+        sheetUrl: 'ail_sheet_url_v2',
+        pending: 'ail_pending_sync_v2',
+        history: 'ail_trip_history_v2',
+        monthCachePrefix: 'ail_month_cache_',
+        installDismissed: 'ail_install_dismissed'
     };
 
-    const userLang = navigator.language || navigator.userLanguage;
-    const lang = userLang.startsWith('uk') ? 'uk' : 'it';
+    const WEEKDAYS_IT = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
 
-    document.getElementById('lang-subtitle').innerText = translations[lang].subtitle;
-    document.getElementById('lang-infobox').innerHTML = translations[lang].infobox;
-    document.getElementById('lang-cognome').innerText = translations[lang].cognome;
-    document.getElementById('lang-nome').innerText = translations[lang].nome;
-    document.getElementById('lang-citta').innerText = translations[lang].citta;
-    document.getElementById('lang-indirizzo').innerText = translations[lang].indirizzo;
-    document.getElementById('lang-note').innerText = translations[lang].note;
-    document.getElementById('lang-title-trips').innerText = translations[lang].titleTrips;
-    document.querySelector('.lang-row-data').innerText = translations[lang].rowData;
-    document.querySelector('.lang-row-ora').innerText = translations[lang].rowOra;
-    document.getElementById('addTripBtn').innerText = translations[lang].btnAdd;
-    document.getElementById('submitBtn').innerText = translations[lang].btnSubmit;
-    document.getElementById('successTitle').innerText = translations[lang].successTitle;
-    document.getElementById('successText').innerText = translations[lang].successText;
+    class ServerError extends Error {
+        constructor(message) {
+            super(message);
+            this.name = 'ServerError';
+        }
+    }
 
-    const container = document.getElementById('tripsContainer');
-    const addBtn = document.getElementById('addTripBtn');
+    const getScriptUrl = () => localStorage.getItem(STORAGE_KEYS.scriptUrl) || DEFAULT_SCRIPT_URL;
+    const getSheetUrl = () => localStorage.getItem(STORAGE_KEYS.sheetUrl) || DEFAULT_SHEET_URL;
+
+    let monthDataCache = {}; // key: "YYYY-MM" -> payload from doGet
+    let currentPatientsList = [];
+    let tripIdCounter = 0;
+    let isSubmitting = false;
+    let deferredInstallPrompt = null;
+    let editingTarget = null;
+
+    const globalError = document.getElementById('globalError');
+    const weekendWarn = document.getElementById('weekendWarn');
+    const networkStatusPill = document.getElementById('networkStatusPill');
+    const networkStatusText = document.getElementById('networkStatusText');
+    const sheetLinkTop = document.getElementById('sheetLinkTop');
+    const tabScheduleBtn = document.getElementById('tabScheduleBtn');
+    const tabAddBtn = document.getElementById('tabAddBtn');
+    const schedulePanel = document.getElementById('schedulePanel');
+    const addPanel = document.getElementById('addPanel');
+    const scheduleDateInput = document.getElementById('scheduleDateInput');
+    const btnToday = document.getElementById('btnToday');
+    const btnTomorrow = document.getElementById('btnTomorrow');
+    const prevDayBtn = document.getElementById('prevDayBtn');
+    const nextDayBtn = document.getElementById('nextDayBtn');
+    const refreshScheduleBtn = document.getElementById('refreshScheduleBtn');
+    const sheetTabBadge = document.getElementById('sheetTabBadge');
+    const selectedDayTitle = document.getElementById('selectedDayTitle');
+    const dayTripCount = document.getElementById('dayTripCount');
+    const noDimaCheckbox = document.getElementById('noDimaCheckbox');
+    const noDimaLabel = document.getElementById('noDimaLabel');
+    const dayNoteInput = document.getElementById('dayNoteInput');
+    const saveDayMetaBtn = document.getElementById('saveDayMetaBtn');
+    const metaSaveHint = document.getElementById('metaSaveHint');
+    const scheduleTripsList = document.getElementById('scheduleTripsList');
+    const quickAddForDayBtn = document.getElementById('quickAddForDayBtn');
+
+    const bookingForm = document.getElementById('bookingForm');
+    const patientSearch = document.getElementById('patientSearch');
+    const patientSelect = document.getElementById('patientSelect');
+    const newPatientBox = document.getElementById('newPatientBox');
+    const newCognome = document.getElementById('newCognome');
+    const newCitta = document.getElementById('newCitta');
+    const newFixedNote = document.getElementById('newFixedNote');
+    const newHeaderPreview = document.getElementById('newHeaderPreview');
+    const tripsContainer = document.getElementById('tripsContainer');
+    const addTripBtn = document.getElementById('addTripBtn');
+    const writeModeSelect = document.getElementById('writeModeSelect');
     const submitBtn = document.getElementById('submitBtn');
 
-    const fields = ['cognome', 'nome', 'citta', 'indirizzo'];
-    fields.forEach(field => {
-        const inputElement = document.getElementById(field);
-        if (localStorage.getItem('ail_' + field)) {
-            inputElement.value = localStorage.getItem('ail_' + field);
+    const successScreen = document.getElementById('successScreen');
+    const viewScheduleAfterSaveBtn = document.getElementById('viewScheduleAfterSaveBtn');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    const syncBanner = document.getElementById('syncBanner');
+    const syncBannerText = document.getElementById('syncBannerText');
+    const syncNowBtn = document.getElementById('syncNowBtn');
+    const installBanner = document.getElementById('installBanner');
+    const installText = document.getElementById('installText');
+    const installBtn = document.getElementById('installBtn');
+    const dismissInstallBtn = document.getElementById('dismissInstallBtn');
+    const historyList = document.getElementById('historyList');
+    const historyCount = document.getElementById('historyCount');
+
+    const editTripDialog = document.getElementById('editTripDialog');
+    const editDialogPatient = document.getElementById('editDialogPatient');
+    const editCellValueInput = document.getElementById('editCellValueInput');
+    const clearCellBtn = document.getElementById('clearCellBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const saveEditBtn = document.getElementById('saveEditBtn');
+
+    const settingsDialog = document.getElementById('settingsDialog');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const scriptUrlInput = document.getElementById('scriptUrlInput');
+    const sheetUrlInput = document.getElementById('sheetUrlInput');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+    const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+
+    const toLocalISO = (dateObj) => {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    };
+
+    const addDaysISO = (isoStr, delta) => {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        return toLocalISO(dt);
+    };
+
+    const getTodayISO = () => toLocalISO(new Date());
+    const getTomorrowISO = () => addDaysISO(getTodayISO(), 1);
+
+    const showError = (msg) => {
+        if (!msg) {
+            globalError.textContent = '';
+            globalError.classList.remove('visible');
+            return;
         }
-        inputElement.addEventListener('input', () => {
-            localStorage.setItem('ail_' + field, inputElement.value);
+        globalError.textContent = msg;
+        globalError.classList.add('visible');
+    };
+
+    const clearInvalid = () => {
+        document.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    };
+
+    const readJson = (key, fallback = []) => {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch {
+            return fallback;
+        }
+    };
+
+    const writeJson = (key, val) => {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    };
+
+    const updateSheetLink = () => {
+        sheetLinkTop.href = getSheetUrl();
+    };
+
+    const parseTimeSortKey = (val) => {
+        const m = String(val || '').match(/(\d{1,2})[:.](\d{2})/);
+        return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
+    };
+
+    const buildNewPatientHeader = () => {
+        const c = newCognome.value.trim();
+        const city = newCitta.value.trim();
+        const note = newFixedNote.value.trim();
+        if (!c) return '';
+        let h = city ? `${c} - ${city}` : c;
+        if (note) h += ` (${note})`;
+        return h;
+    };
+
+    const updateNewPatientPreview = () => {
+        newHeaderPreview.textContent = `Colonna: ${buildNewPatientHeader() || '—'}`;
+    };
+
+    const renderPatientSelect = (patientsList) => {
+        if (Array.isArray(patientsList)) {
+            currentPatientsList = patientsList;
+        }
+        const query = patientSearch.value.trim().toLowerCase();
+        const prevVal = patientSelect.value;
+        patientSelect.innerHTML = '';
+
+        const filtered = currentPatientsList.filter((p) =>
+            !query || p.header.toLowerCase().includes(query)
+        );
+
+        filtered.forEach((p) => {
+            const opt = document.createElement('option');
+            opt.value = p.header;
+            opt.textContent = p.header;
+            patientSelect.appendChild(opt);
         });
-    });
 
-    // ✨ Встановлюємо сьогоднішній день як мінімальний
-    const today = new Date().toISOString().split('T')[0];
-    
-    const checkWeekend = (inputElement) => {
-        if (!inputElement.value) return;
-        const parts = inputElement.value.split('-');
-        const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
-        const day = dateObj.getDay();
-        if (day === 0 || day === 6) {
-            alert(translations[lang].alertWeekend);
-            inputElement.value = '';
+        const newOpt = document.createElement('option');
+        newOpt.value = '__NEW__';
+        newOpt.textContent = '➕ Nuovo paziente (aggiungi colonna)';
+        patientSelect.appendChild(newOpt);
+
+        if (prevVal && Array.from(patientSelect.options).some((o) => o.value === prevVal)) {
+            patientSelect.value = prevVal;
+        } else if (filtered.length > 0) {
+            patientSelect.value = filtered[0].header;
+        } else {
+            patientSelect.value = '__NEW__';
+        }
+
+        newPatientBox.classList.toggle('visible', patientSelect.value === '__NEW__');
+    };
+
+    const getCachedMonth = (year, month) => {
+        const key = `${year}-${String(month).padStart(2, '0')}`;
+        if (monthDataCache[key]) return monthDataCache[key];
+        const saved = readJson(STORAGE_KEYS.monthCachePrefix + key, null);
+        if (saved) monthDataCache[key] = saved;
+        return saved;
+    };
+
+    const fetchMonthData = async (year, month, forceNetwork = false) => {
+        const key = `${year}-${String(month).padStart(2, '0')}`;
+        if (!forceNetwork && monthDataCache[key]) return monthDataCache[key];
+
+        if (!navigator.onLine) {
+            return getCachedMonth(year, month);
+        }
+
+        const url = `${getScriptUrl()}?action=month&year=${year}&month=${month}`;
+        try {
+            const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+            const data = await resp.json();
+            if (data && data.ok) {
+                monthDataCache[key] = data;
+                writeJson(STORAGE_KEYS.monthCachePrefix + key, data);
+                showError('');
+                return data;
+            }
+            if (data && data.error) showError(data.error);
+            return getCachedMonth(year, month);
+        } catch {
+            const cached = getCachedMonth(year, month);
+            if (!cached) {
+                showError('Impossibile leggere dal Web App URL. Verifica doGet/doPost in Apps Script oppure apri il foglio direttamente.');
+            }
+            return cached;
         }
     };
 
-    const firstDateInput = document.querySelector('.date-input');
-    firstDateInput.min = today;
-    firstDateInput.addEventListener('change', () => checkWeekend(firstDateInput));
+    const renderScheduleForDate = async (isoDate, forceNetwork = false) => {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        const dt = new Date(year, month - 1, day);
 
-    const sanitize = (text) => text.replace(/[<>]/g, '').trim();
+        btnToday.classList.toggle('active', isoDate === getTodayISO());
+        btnTomorrow.classList.toggle('active', isoDate === getTomorrowISO());
 
-    const getItalianDayName = (dateString) => {
-        const days = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
-        const dateParts = dateString.split('-');
-        const dateObj = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
-        return days[dateObj.getDay()];
+        selectedDayTitle.textContent = `${WEEKDAYS_IT[dt.getDay()]}, ${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
+        scheduleTripsList.innerHTML = '<div class="empty-state">Caricamento dal foglio...</div>';
+
+        const monthData = await fetchMonthData(year, month, forceNetwork);
+        if (!monthData) {
+            sheetTabBadge.textContent = '—';
+            dayTripCount.textContent = '0';
+            scheduleTripsList.innerHTML = '<div class="empty-state">Nessun trasporto programmato per questa data.</div>';
+            return;
+        }
+
+        sheetTabBadge.textContent = navigator.onLine
+            ? monthData.sheetName
+            : `${monthData.sheetName} (Cache offline)`;
+
+        if (monthData.sheetUrl) {
+            sheetLinkTop.href = monthData.sheetUrl;
+        }
+
+        renderPatientSelect(monthData.patients || []);
+
+        const dayObj = (monthData.days || []).find((d) => Number(d.day) === day);
+        noDimaCheckbox.checked = Boolean(dayObj && dayObj.noDima);
+        noDimaLabel.classList.toggle('active', noDimaCheckbox.checked);
+        dayNoteInput.value = dayObj ? (dayObj.note || '') : '';
+        metaSaveHint.textContent = '';
+
+        const trips = dayObj && Array.isArray(dayObj.trips) ? [...dayObj.trips] : [];
+        trips.sort((a, b) => parseTimeSortKey(a.value) - parseTimeSortKey(b.value));
+
+        dayTripCount.textContent = String(trips.length);
+        scheduleTripsList.innerHTML = '';
+
+        if (trips.length === 0) {
+            scheduleTripsList.innerHTML = '<div class="empty-state">Nessun trasporto programmato per questa data.</div>';
+            return;
+        }
+
+        trips.forEach((trip) => {
+            const card = document.createElement('div');
+            card.className = 'schedule-card';
+
+            const main = document.createElement('div');
+            main.className = 'schedule-card-main';
+
+            const timeBadge = document.createElement('div');
+            timeBadge.className = 'schedule-time';
+            timeBadge.textContent = trip.value;
+
+            const parts = trip.patient.split(/\s*[-–]\s*/);
+            const titleEl = document.createElement('div');
+            titleEl.className = 'schedule-patient';
+            titleEl.textContent = parts[0].trim();
+
+            main.appendChild(timeBadge);
+            main.appendChild(titleEl);
+
+            if (parts.length > 1) {
+                const sub = document.createElement('div');
+                sub.className = 'schedule-sub';
+                sub.textContent = parts.slice(1).join(' - ').trim();
+                main.appendChild(sub);
+            }
+
+            const actions = document.createElement('div');
+            actions.className = 'schedule-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-card-action';
+            editBtn.textContent = '✏️';
+            editBtn.setAttribute('aria-label', `Modifica ${trip.patient}`);
+            editBtn.addEventListener('click', () => {
+                editingTarget = { date: isoDate, patientHeader: trip.patient, currentValue: trip.value };
+                editDialogPatient.textContent = `${trip.patient} • ${isoDate}`;
+                editCellValueInput.value = trip.value;
+                editTripDialog.showModal();
+            });
+
+            actions.appendChild(editBtn);
+            card.appendChild(main);
+            card.appendChild(actions);
+            scheduleTripsList.appendChild(card);
+        });
     };
 
-    const formatDate = (date) => {
-        const [year, month, day] = date.split('-');
-        return `${day}/${month}/${year}`;
+    const postToAppsScript = async (payload) => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        try {
+            const resp = await fetch(getScriptUrl(), {
+                method: 'POST',
+                cache: 'no-store',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            if (!resp.ok) throw new ServerError(`Errore server (HTTP ${resp.status})`);
+            const text = await resp.text();
+            let json = null;
+            try {
+                json = JSON.parse(text);
+            } catch {
+                throw new ServerError('Risposta non valida dal server Apps Script.');
+            }
+            if (json && json.ok === false) {
+                throw new ServerError(json.error || 'Errore Apps Script');
+            }
+            return json;
+        } finally {
+            clearTimeout(timeoutId);
+        }
     };
 
-    const updateAddButton = () => {
-        addBtn.style.display = document.querySelectorAll('.trip-row').length >= MAX_TRIPS ? 'none' : 'block';
+    const recordHistory = (entry) => {
+        const history = readJson(STORAGE_KEYS.history, []);
+        history.unshift(entry);
+        writeJson(STORAGE_KEYS.history, history.slice(0, 30));
+        renderHistory();
     };
 
-    const createTripRow = () => {
-        const rows = document.querySelectorAll('.trip-row');
-        if (rows.length >= MAX_TRIPS) return;
+    const enqueuePending = (id, payload, summary) => {
+        const pending = readJson(STORAGE_KEYS.pending, []);
+        pending.push({ id, payload, summary });
+        writeJson(STORAGE_KEYS.pending, pending);
+        renderSyncBanner();
+    };
+
+    const flushPendingQueue = async () => {
+        if (!navigator.onLine) return;
+        const pending = readJson(STORAGE_KEYS.pending, []);
+        if (pending.length === 0) return;
+
+        syncNowBtn.disabled = true;
+        const remaining = [];
+        const syncedIds = new Set();
+
+        for (const item of pending) {
+            try {
+                await postToAppsScript(item.payload);
+                syncedIds.add(item.id);
+            } catch (err) {
+                if (err instanceof ServerError) {
+                    showError(err.message);
+                } else {
+                    remaining.push(item);
+                }
+            }
+        }
+
+        writeJson(STORAGE_KEYS.pending, remaining);
+        if (syncedIds.size > 0) {
+            const updatedHistory = readJson(STORAGE_KEYS.history, []).map((h) =>
+                syncedIds.has(h.id) ? { ...h, synced: true } : h
+            );
+            writeJson(STORAGE_KEYS.history, updatedHistory);
+            monthDataCache = {};
+            renderScheduleForDate(scheduleDateInput.value, true);
+        }
+
+        syncNowBtn.disabled = false;
+        renderSyncBanner();
+        renderHistory();
+    };
+
+    const renderSyncBanner = () => {
+        const pending = readJson(STORAGE_KEYS.pending, []);
+        if (pending.length > 0) {
+            syncBannerText.textContent = `${pending.length} modifiche in attesa di invio al foglio.`;
+            syncBanner.classList.add('visible');
+        } else {
+            syncBanner.classList.remove('visible');
+        }
+    };
+
+    const renderHistory = () => {
+        const history = readJson(STORAGE_KEYS.history, []);
+        historyCount.textContent = String(history.length);
+        historyList.innerHTML = '';
+
+        if (history.length === 0) {
+            const empty = document.createElement('div');
+            empty.style.color = 'var(--text-light)';
+            empty.style.fontSize = '12px';
+            empty.textContent = 'Nessuna operazione salvata localmente.';
+            historyList.appendChild(empty);
+            return;
+        }
+
+        history.forEach((h) => {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+
+            const head = document.createElement('div');
+            head.className = 'history-item-head';
+
+            const title = document.createElement('span');
+            title.textContent = h.title;
+
+            const badge = document.createElement('span');
+            badge.className = `badge ${h.synced ? 'badge-ok' : 'badge-pending'}`;
+            badge.textContent = h.synced ? 'Nel foglio' : 'In coda';
+
+            head.appendChild(title);
+            head.appendChild(badge);
+
+            const sub = document.createElement('div');
+            sub.textContent = h.detail;
+
+            div.appendChild(head);
+            div.appendChild(sub);
+            historyList.appendChild(div);
+        });
+    };
+
+    const checkWeekendWarning = () => {
+        const rows = tripsContainer.querySelectorAll('.trip-row');
+        let hasWeekend = false;
+        rows.forEach((row) => {
+            const v = row.querySelector('.date-input').value;
+            if (!v) return;
+            const [y, m, d] = v.split('-').map(Number);
+            const day = new Date(y, m - 1, d).getDay();
+            if (day === 0 || day === 6) hasWeekend = true;
+        });
+        weekendWarn.textContent = hasWeekend ? 'Attenzione: una delle date selezionate cade di Sabato o Domenica.' : '';
+        weekendWarn.classList.toggle('visible', hasWeekend);
+    };
+
+    const updateAddTripBtn = () => {
+        addTripBtn.style.display = tripsContainer.querySelectorAll('.trip-row').length >= MAX_TRIPS ? 'none' : 'block';
+    };
+
+    const createTripRow = (defaultDate = getTomorrowISO(), removable = true) => {
+        if (tripsContainer.querySelectorAll('.trip-row').length >= MAX_TRIPS) return;
+        tripIdCounter += 1;
+        const dId = `trip-date-${tripIdCounter}`;
+        const tId = `trip-time-${tripIdCounter}`;
+        const nId = `trip-note-${tripIdCounter}`;
 
         const row = document.createElement('div');
         row.className = 'trip-row';
         row.innerHTML = `
-            <div class="trip-field">
-                <label class="inner-label" style="font-size:10px;color:var(--text-light)">${translations[lang].rowData}</label>
-                <input type="date" class="date-input" required />
+            <div>
+                <label class="inner-label" for="${dId}">Data 🗓️</label>
+                <input type="date" id="${dId}" class="date-input" value="${defaultDate}" required />
             </div>
-            <div class="trip-field">
-                <label class="inner-label" style="font-size:10px;color:var(--text-light)">${translations[lang].rowOra}</label>
-                <input type="time" class="time-input" required />
+            <div>
+                <label class="inner-label" for="${tId}">Ora ⏰</label>
+                <input type="time" id="${tId}" class="time-input" />
             </div>
-            <button type="button" class="btn-remove-date">${translations[lang].btnRemove}</button>
+            <div class="trip-field-full">
+                <label class="inner-label" for="${nId}">Testo aggiuntivo nella cella (opzionale)</label>
+                <input type="text" id="${nId}" class="note-input" placeholder="Es. con badante, ritorno, 8.30-9.00" />
+            </div>
         `;
 
         const dateInp = row.querySelector('.date-input');
-        dateInp.min = today;
-        dateInp.addEventListener('change', () => checkWeekend(dateInp));
-        row.querySelector('.btn-remove-date').addEventListener('click', () => { row.remove(); updateAddButton(); });
+        const timeInp = row.querySelector('.time-input');
+        const noteInp = row.querySelector('.note-input');
 
-        container.appendChild(row);
-        updateAddButton();
+        dateInp.addEventListener('change', async () => {
+            dateInp.classList.remove('is-invalid');
+            showError('');
+            checkWeekendWarning();
+            if (dateInp.value) {
+                const [y, m] = dateInp.value.split('-').map(Number);
+                const monthData = await fetchMonthData(y, m, false);
+                if (monthData && Array.isArray(monthData.patients)) {
+                    renderPatientSelect(monthData.patients);
+                }
+            }
+        });
+        [timeInp, noteInp].forEach((inp) => {
+            inp.addEventListener('input', () => {
+                timeInp.classList.remove('is-invalid');
+                noteInp.classList.remove('is-invalid');
+                showError('');
+            });
+        });
+
+        if (removable) {
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'btn-remove-date';
+            rm.textContent = 'Elimina';
+            rm.addEventListener('click', () => {
+                row.remove();
+                updateAddTripBtn();
+                checkWeekendWarning();
+            });
+            row.appendChild(rm);
+        }
+
+        tripsContainer.appendChild(row);
+        updateAddTripBtn();
+        checkWeekendWarning();
     };
 
-    addBtn.addEventListener('click', createTripRow);
+    const switchTab = (tabName) => {
+        showError('');
+        tabScheduleBtn.classList.toggle('active', tabName === 'schedule');
+        tabScheduleBtn.setAttribute('aria-selected', String(tabName === 'schedule'));
+        tabAddBtn.classList.toggle('active', tabName === 'add');
+        tabAddBtn.setAttribute('aria-selected', String(tabName === 'add'));
+        schedulePanel.classList.toggle('active', tabName === 'schedule');
+        addPanel.classList.toggle('active', tabName === 'add');
+    };
 
-    submitBtn.addEventListener('click', () => {
-        const cognomeInput = document.getElementById('cognome');
-        const nomeInput = document.getElementById('nome');
-        const cittaInput = document.getElementById('citta');
-        const indirizzoInput = document.getElementById('indirizzo');
-        const noteInput = document.getElementById('note');
+    const updateNetworkUI = () => {
+        const online = navigator.onLine;
+        networkStatusPill.classList.toggle('offline', !online);
+        networkStatusText.textContent = online ? 'Online' : 'Offline';
+    };
 
-        if (!cognomeInput.value || !nomeInput.value || !cittaInput.value || !indirizzoInput.value) {
-            alert(translations[lang].alertFill);
+    const updateInstallBanner = () => {
+        const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (standalone || localStorage.getItem(STORAGE_KEYS.installDismissed) === '1') {
+            installBanner.classList.remove('visible');
             return;
         }
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
 
-        const cognome = sanitize(cognomeInput.value);
-        const nome = sanitize(nomeInput.value);
-        const citta = sanitize(cittaInput.value);
-        const indirizzo = sanitize(indirizzoInput.value);
-        const noteText = noteInput.value ? sanitize(noteInput.value) : 'Nessuna';
+        if (deferredInstallPrompt) {
+            installText.textContent = "Installa l'app su PC o telefono per un accesso rapido.";
+            installBtn.style.display = 'inline-block';
+            installBanner.classList.add('visible');
+        } else if (isIOS) {
+            installText.textContent = 'Su iPhone/iPad: tocca Condividi (□↑) → "Aggiungi alla schermata Home".';
+            installBtn.style.display = 'none';
+            installBanner.classList.add('visible');
+        } else if (isMacSafari) {
+            installText.textContent = 'Su Mac Safari: menu File → "Aggiungi al Dock".';
+            installBtn.style.display = 'none';
+            installBanner.classList.add('visible');
+        } else {
+            installBanner.classList.remove('visible');
+        }
+    };
 
-        const rows = document.querySelectorAll('.trip-row');
-        let whatsappTrips = '';
-        let valid = true;
-        let tripsArray = [];
+    // Event wiring
+    tabScheduleBtn.addEventListener('click', () => switchTab('schedule'));
+    tabAddBtn.addEventListener('click', () => switchTab('add'));
 
-        rows.forEach((row, index) => {
-            const dateInput = row.querySelector('.date-input');
-            const timeInput = row.querySelector('.time-input');
+    btnToday.addEventListener('click', () => {
+        scheduleDateInput.value = getTodayISO();
+        renderScheduleForDate(scheduleDateInput.value);
+    });
+    btnTomorrow.addEventListener('click', () => {
+        scheduleDateInput.value = getTomorrowISO();
+        renderScheduleForDate(scheduleDateInput.value);
+    });
+    prevDayBtn.addEventListener('click', () => {
+        scheduleDateInput.value = addDaysISO(scheduleDateInput.value || getTodayISO(), -1);
+        renderScheduleForDate(scheduleDateInput.value);
+    });
+    nextDayBtn.addEventListener('click', () => {
+        scheduleDateInput.value = addDaysISO(scheduleDateInput.value || getTodayISO(), 1);
+        renderScheduleForDate(scheduleDateInput.value);
+    });
+    scheduleDateInput.addEventListener('change', () => {
+        if (scheduleDateInput.value) renderScheduleForDate(scheduleDateInput.value);
+    });
+    refreshScheduleBtn.addEventListener('click', () => {
+        monthDataCache = {};
+        renderScheduleForDate(scheduleDateInput.value, true);
+    });
 
-            if (!dateInput.value || !timeInput.value) {
-                valid = false;
+    quickAddForDayBtn.addEventListener('click', () => {
+        tripsContainer.innerHTML = '';
+        createTripRow(scheduleDateInput.value || getTomorrowISO(), false);
+        switchTab('add');
+    });
+
+    const saveDayMetadata = async () => {
+        const dateVal = scheduleDateInput.value;
+        if (!dateVal) return;
+        showError('');
+        const payload = {
+            action: 'updateDayMeta',
+            date: dateVal,
+            noDima: noDimaCheckbox.checked ? 'X' : '',
+            note: dayNoteInput.value.trim()
+        };
+        saveDayMetaBtn.disabled = true;
+        noDimaCheckbox.disabled = true;
+        metaSaveHint.textContent = '...';
+        noDimaLabel.classList.toggle('active', noDimaCheckbox.checked);
+
+        const entryId = `${Date.now()}-meta`;
+        let synced = false;
+        let blockedByServer = false;
+
+        if (navigator.onLine) {
+            try {
+                await postToAppsScript(payload);
+                synced = true;
+            } catch (err) {
+                if (err instanceof ServerError) {
+                    blockedByServer = true;
+                    showError(err.message);
+                }
+                synced = false;
+            }
+        }
+
+        if (!blockedByServer) {
+            if (!synced) {
+                enqueuePending(entryId, payload, `Meta ${dateVal}`);
+            } else {
+                monthDataCache = {};
+                renderScheduleForDate(dateVal, true);
+            }
+
+            recordHistory({
+                id: entryId,
+                title: `📅 ${dateVal} (NO Dima / Note)`,
+                detail: `NO Dima: ${payload.noDima || '—'} | Note: ${payload.note || '—'}`,
+                synced
+            });
+            metaSaveHint.textContent = synced ? 'Salvato ✓' : 'In coda';
+            setTimeout(() => { metaSaveHint.textContent = ''; }, 2000);
+        } else {
+            metaSaveHint.textContent = '';
+        }
+
+        saveDayMetaBtn.disabled = false;
+        noDimaCheckbox.disabled = false;
+    };
+
+    noDimaCheckbox.addEventListener('change', saveDayMetadata);
+    saveDayMetaBtn.addEventListener('click', saveDayMetadata);
+
+    patientSearch.addEventListener('input', () => renderPatientSelect());
+
+    patientSelect.addEventListener('change', () => {
+        clearInvalid();
+        newPatientBox.classList.toggle('visible', patientSelect.value === '__NEW__');
+    });
+
+    [newCognome, newCitta, newFixedNote].forEach((inp) => {
+        inp.addEventListener('input', () => {
+            inp.classList.remove('is-invalid');
+            showError('');
+            updateNewPatientPreview();
+        });
+    });
+
+    addTripBtn.addEventListener('click', () => {
+        createTripRow(scheduleDateInput.value || getTomorrowISO(), true);
+    });
+
+    bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        clearInvalid();
+        showError('');
+
+        let patientHeader = '';
+        let newPatientPayload = {};
+        if (patientSelect.value && patientSelect.value !== '__NEW__') {
+            patientHeader = patientSelect.value;
+        } else {
+            const c = newCognome.value.trim();
+            const city = newCitta.value.trim();
+            const fixed = newFixedNote.value.trim();
+            if (!c || !city) {
+                if (!c) newCognome.classList.add('is-invalid');
+                if (!city) newCitta.classList.add('is-invalid');
+                showError('Seleziona un paziente oppure inserisci cognome e città.');
+                (!c ? newCognome : newCitta).focus();
                 return;
             }
-            
-            tripsArray.push({ date: dateInput.value, time: timeInput.value });
-            whatsappTrips += `   ${index + 1}) *${getItalianDayName(dateInput.value)}* - ${formatDate(dateInput.value)} ➜ ore *${timeInput.value}*\n`;
-        });
+            patientHeader = buildNewPatientHeader();
+            newPatientPayload = { cognome: c, citta: city, fixedNote: fixed };
+        }
 
-        if (!valid) {
-            alert(translations[lang].alertDates);
+        const rows = tripsContainer.querySelectorAll('.trip-row');
+        const trips = [];
+        const mode = writeModeSelect.value;
+
+        for (const row of rows) {
+            const dateInp = row.querySelector('.date-input');
+            const timeInp = row.querySelector('.time-input');
+            const noteInp = row.querySelector('.note-input');
+            const dVal = dateInp.value;
+            const timeVal = timeInp.value.trim();
+            const noteVal = noteInp.value.trim();
+            const combined = [timeVal, noteVal].filter(Boolean).join(' ');
+            if (!dVal || !combined) {
+                if (!dVal) dateInp.classList.add('is-invalid');
+                if (!combined) {
+                    timeInp.classList.add('is-invalid');
+                    noteInp.classList.add('is-invalid');
+                }
+                showError('Inserisci una data e almeno un orario o un testo per ogni riga.');
+                (!dVal ? dateInp : timeInp).focus();
+                return;
+            }
+            trips.push({ date: dVal, value: combined, mode });
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvataggio...';
+
+        const payload = {
+            action: 'upsertTrips',
+            patientHeader,
+            ...newPatientPayload,
+            trips
+        };
+
+        const entryId = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        let synced = false;
+        let serverError = '';
+
+        if (navigator.onLine) {
+            try {
+                await postToAppsScript(payload);
+                synced = true;
+            } catch (err) {
+                if (err instanceof ServerError) {
+                    serverError = err.message;
+                }
+                synced = false;
+            }
+        }
+
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Salva nella Tabella';
+
+        if (serverError) {
+            showError(serverError);
             return;
         }
 
-        // 🚀 МИТТЄВИЙ ПЕРЕХІД У ДОДАТОК WHATSAPP (Захист від блокування Android та iOS)
-        const whatsappText = `*PRENOTAZIONE TRASPORTO - AIL NOVARA*\n\n• *Cognome:* ${cognome}\n• *Nome:* ${nome}\n• *Indirizzo:* ${indirizzo}, ${citta} 📍\n• *Note:* ${noteText} 📝\n\n• *Viaggi richiesti:*\n\n${whatsappTrips}`;
-        
-        // Відкриваємо месенджер одразу по прямій команді кліку!
-        window.location.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(whatsappText)}`;
-        
-        // Показуємо екран успіху
-        document.getElementById('successScreen').classList.add('active');
+        if (!synced) {
+            enqueuePending(entryId, payload, patientHeader);
+        } else {
+            monthDataCache = {};
+            if (trips[0]) scheduleDateInput.value = trips[0].date;
+        }
 
-        // Фонове відправлення даних до Google Таблиці за допомогою надійного асинхронного fetch
-        tripsArray.forEach(trip => {
-            const payload = {
-                cognome: cognome,
-                nome: nome,
-                citta: citta,
-                indirizzo: indirizzo,
-                date: trip.date,
-                time: trip.time,
-                note: noteText
-            };
-
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                cache: 'no-cache',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).catch(err => console.log('Background sync error:', err));
+        recordHistory({
+            id: entryId,
+            title: patientHeader,
+            detail: trips.map((tr) => `${tr.date}: ${tr.value}`).join(' | '),
+            synced
         });
 
-        // Повертаємо форму в початковий стан через 3 секунди, коли додаток вже згорнуто
-        setTimeout(() => {
-            document.getElementById('successScreen').classList.remove('active');
-        }, 3000);
+        document.getElementById('successText').textContent = synced
+            ? 'I dati sono stati registrati nella tabella Google.'
+            : 'Connessione assente: salvato in coda sul dispositivo, verrà sincronizzato appena torna internet.';
+        successScreen.classList.add('active');
     });
+
+    viewScheduleAfterSaveBtn.addEventListener('click', () => {
+        successScreen.classList.remove('active');
+        switchTab('schedule');
+        renderScheduleForDate(scheduleDateInput.value, true);
+    });
+
+    newBookingBtn.addEventListener('click', () => {
+        successScreen.classList.remove('active');
+        tripsContainer.innerHTML = '';
+        createTripRow(scheduleDateInput.value || getTomorrowISO(), false);
+        patientSearch.value = '';
+        newCognome.value = '';
+        newCitta.value = '';
+        newFixedNote.value = '';
+        updateNewPatientPreview();
+        renderPatientSelect();
+    });
+
+    // Dialog modifica cella
+    const submitCellEdit = async (newValue) => {
+        if (!editingTarget) return;
+        saveEditBtn.disabled = true;
+        clearCellBtn.disabled = true;
+        showError('');
+
+        const payload = {
+            action: 'upsertTrips',
+            patientHeader: editingTarget.patientHeader,
+            trips: [{ date: editingTarget.date, value: newValue.trim(), mode: 'replace' }]
+        };
+        const entryId = `${Date.now()}-edit`;
+        let synced = false;
+        let serverError = '';
+
+        if (navigator.onLine) {
+            try {
+                await postToAppsScript(payload);
+                synced = true;
+            } catch (err) {
+                if (err instanceof ServerError) {
+                    serverError = err.message;
+                }
+                synced = false;
+            }
+        }
+
+        saveEditBtn.disabled = false;
+        clearCellBtn.disabled = false;
+
+        if (serverError) {
+            editTripDialog.close();
+            editingTarget = null;
+            showError(serverError);
+            return;
+        }
+
+        if (!synced) enqueuePending(entryId, payload, editingTarget.patientHeader);
+        else monthDataCache = {};
+
+        recordHistory({
+            id: entryId,
+            title: `${editingTarget.patientHeader} (${editingTarget.date})`,
+            detail: `${editingTarget.currentValue} → ${newValue.trim() || '(svuotato)'}`,
+            synced
+        });
+
+        editTripDialog.close();
+        editingTarget = null;
+        renderScheduleForDate(scheduleDateInput.value, synced);
+    };
+
+    saveEditBtn.addEventListener('click', () => submitCellEdit(editCellValueInput.value));
+    editCellValueInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitCellEdit(editCellValueInput.value);
+        }
+    });
+    clearCellBtn.addEventListener('click', () => submitCellEdit(''));
+    cancelEditBtn.addEventListener('click', () => editTripDialog.close());
+
+    // Dialog impostazioni
+    openSettingsBtn.addEventListener('click', () => {
+        scriptUrlInput.value = getScriptUrl();
+        sheetUrlInput.value = getSheetUrl();
+        settingsDialog.showModal();
+    });
+    saveSettingsBtn.addEventListener('click', () => {
+        if (scriptUrlInput.value.trim()) localStorage.setItem(STORAGE_KEYS.scriptUrl, scriptUrlInput.value.trim());
+        if (sheetUrlInput.value.trim()) localStorage.setItem(STORAGE_KEYS.sheetUrl, sheetUrlInput.value.trim());
+        monthDataCache = {};
+        updateSheetLink();
+        settingsDialog.close();
+        renderScheduleForDate(scheduleDateInput.value, true);
+    });
+    resetSettingsBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.scriptUrl);
+        localStorage.removeItem(STORAGE_KEYS.sheetUrl);
+        scriptUrlInput.value = DEFAULT_SCRIPT_URL;
+        sheetUrlInput.value = DEFAULT_SHEET_URL;
+    });
+    closeSettingsBtn.addEventListener('click', () => settingsDialog.close());
+
+    [editTripDialog, settingsDialog].forEach((dlg) => {
+        dlg.addEventListener('click', (e) => {
+            if (e.target === dlg) dlg.close();
+        });
+    });
+
+    // Eventi PWA install & online/offline
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallBanner();
+    });
+    window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBanner.classList.remove('visible');
+    });
+    installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBanner.classList.remove('visible');
+    });
+    dismissInstallBtn.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEYS.installDismissed, '1');
+        installBanner.classList.remove('visible');
+    });
+
+    window.addEventListener('online', () => {
+        updateNetworkUI();
+        flushPendingQueue();
+    });
+    window.addEventListener('offline', updateNetworkUI);
+    syncNowBtn.addEventListener('click', flushPendingQueue);
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.log('Service worker registration failed:', err);
+        });
+    }
+
+    // Avvio
+    updateSheetLink();
+    updateNetworkUI();
+    updateInstallBanner();
+    updateNewPatientPreview();
+    renderSyncBanner();
+    renderHistory();
+    scheduleDateInput.value = getTomorrowISO();
+    createTripRow(getTomorrowISO(), false);
+    renderScheduleForDate(scheduleDateInput.value);
+    flushPendingQueue();
 });
 </script>
 </body>
