@@ -22,19 +22,19 @@
 :root {
     --primary: #d32f2f;
     --primary-dark: #b71c1c;
-    --primary-soft: #ffebee;
+    --primary-soft: #fdeeee;
     --green: #2e7d32;
-    --green-soft: #e8f5e9;
+    --green-soft: #eaf5eb;
     --amber-bg: #fff8e1;
     --amber-text: #8d5b00;
     --amber-border: #ffe082;
     --surface: #ffffff;
-    --surface-muted: #f6f7f9;
-    --text: #111111;
-    --text-light: #555555;
-    --border: rgba(0, 0, 0, 0.12);
-    --radius: 26px;
-    --shadow: 0 24px 60px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    --surface-muted: #f4f5f7;
+    --text: #111827;
+    --text-light: #6b7280;
+    --border: rgba(17, 24, 39, 0.1);
+    --radius: 24px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -48,7 +48,7 @@ body {
     justify-content: center;
     align-items: flex-start;
     overflow-x: hidden;
-    padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     background: linear-gradient(rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.34)), url('background.jpg');
     background-size: cover;
     background-position: center center;
@@ -59,14 +59,13 @@ body {
 
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 560px;
     margin: auto 0;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-radius: var(--radius);
-    padding: 20px 22px 24px;
+    padding: 18px 20px 20px;
     box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
@@ -80,30 +79,49 @@ body {
     margin-bottom: 12px;
 }
 
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 11px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     background: var(--green-soft);
     color: var(--green);
 }
 .status-pill.offline { background: var(--amber-bg); color: var(--amber-text); }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.btn-sheet-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.btn-sheet-top:hover { border-color: var(--green); color: var(--green); }
 
 .icon-btn {
     border: 1px solid var(--border);
     background: #ffffff;
-    color: #333333;
-    height: 34px;
-    min-width: 34px;
-    padding: 0 10px;
+    color: var(--text-light);
+    height: 32px;
+    width: 32px;
     border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -116,15 +134,15 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-radius: 14px;
-    padding: 10px 12px;
+    border-radius: 12px;
+    padding: 9px 11px;
     margin-bottom: 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.4;
 }
 .banner.visible { display: flex; }
-.install-banner { background: var(--surface-muted); border: 1px solid var(--border); color: #222222; }
-.sync-banner { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); font-weight: 600; }
+.install-banner { background: var(--surface-muted); color: var(--text); }
+.sync-banner { background: var(--amber-bg); color: var(--amber-text); font-weight: 600; }
 
 .btn-install {
     border: none;
@@ -132,17 +150,17 @@ body {
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 10px;
+    padding: 6px 11px;
+    border-radius: 9px;
     cursor: pointer;
 }
 .btn-dismiss {
     border: none;
     background: transparent;
-    color: #666666;
+    color: var(--text-light);
     font-size: 18px;
     line-height: 1;
-    padding: 4px 6px;
+    padding: 2px 5px;
     cursor: pointer;
 }
 .btn-sync-now {
@@ -151,7 +169,7 @@ body {
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 8px;
     cursor: pointer;
     flex-shrink: 0;
@@ -160,50 +178,27 @@ body {
 .header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 14px;
 }
-.brand-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.logo { width: 92px; height: auto; flex-shrink: 0; }
-.brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; color: var(--primary); line-height: 1.1; }
+.logo { width: 80px; height: auto; flex-shrink: 0; }
+.brand-text h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; color: var(--primary); line-height: 1.1; }
 .brand-text p { font-size: 12px; font-weight: 600; color: var(--text-light); margin-top: 2px; }
-
-.btn-sheet-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: #ffffff;
-    color: #1f2937;
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
-}
-.btn-sheet-top:hover { border-color: var(--green); background: #f3faf4; }
 
 .nav-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.06);
+    gap: 4px;
+    background: var(--surface-muted);
     padding: 4px;
-    border-radius: 16px;
-    margin-bottom: 18px;
+    border-radius: 14px;
+    margin-bottom: 14px;
 }
 .nav-tab {
     border: none;
     background: transparent;
-    padding: 11px 12px;
-    border-radius: 12px;
+    padding: 10px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     color: var(--text-light);
@@ -213,7 +208,7 @@ body {
 .nav-tab.active {
     background: #ffffff;
     color: var(--primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .tab-panel { display: none; }
@@ -222,11 +217,10 @@ body {
 .form-error {
     display: none;
     background: #fdecea;
-    border: 1px solid #f5c2c7;
     color: #842029;
-    border-radius: 14px;
-    padding: 10px 13px;
-    margin-bottom: 14px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
@@ -236,10 +230,9 @@ body {
 .form-warn {
     display: none;
     background: var(--amber-bg);
-    border: 1px solid var(--amber-border);
     color: var(--amber-text);
     border-radius: 12px;
-    padding: 8px 12px;
+    padding: 8px 11px;
     margin-bottom: 12px;
     font-size: 12.5px;
     font-weight: 600;
@@ -249,11 +242,10 @@ body {
 .date-nav-bar {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 12px;
+    border-radius: 16px;
+    padding: 10px;
     margin-bottom: 14px;
 }
 .quick-days-row {
@@ -261,53 +253,81 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    flex-wrap: wrap;
 }
 .quick-day-pills {
     display: flex;
     gap: 6px;
-    flex-wrap: wrap;
 }
 .pill-btn {
-    border: 1px solid var(--border);
+    border: none;
     background: #ffffff;
-    color: #222222;
+    color: var(--text);
     font-size: 12.5px;
     font-weight: 700;
     padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 .pill-btn.active {
     background: var(--primary);
-    border-color: var(--primary);
     color: #ffffff;
 }
 .sheet-badge {
     font-size: 11.5px;
     font-weight: 700;
     color: var(--text-light);
-    background: rgba(0, 0, 0, 0.05);
-    padding: 4px 10px;
-    border-radius: 999px;
+    white-space: nowrap;
 }
 .date-stepper {
     display: grid;
-    grid-template-columns: 44px 1fr 44px 44px;
-    gap: 8px;
+    grid-template-columns: 38px minmax(0, 1fr) 38px 38px;
+    gap: 6px;
     align-items: center;
 }
 .step-btn {
+    height: 40px;
+    border: none;
+    background: #ffffff;
+    border-radius: 11px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.step-btn:hover { color: var(--primary); }
+
+.date-picker-btn {
+    width: 100%;
+    min-width: 0;
     height: 44px;
     border: 1px solid var(--border);
-    background: #ffffff;
     border-radius: 12px;
-    font-size: 16px;
-    font-weight: 700;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: #ffffff;
     cursor: pointer;
-    color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
 }
-.step-btn:hover { border-color: var(--primary); color: var(--primary); }
+.date-stepper .date-picker-btn {
+    height: 40px;
+    border: none;
+    border-radius: 11px;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.date-picker-btn:hover { border-color: var(--primary); }
+.date-picker-btn.is-invalid { border: 1px solid var(--primary); background: #fff8f8; }
 
 .day-summary-header {
     display: flex;
@@ -316,64 +336,63 @@ body {
     margin-bottom: 10px;
     gap: 8px;
 }
-.day-title { font-size: 17px; font-weight: 800; color: #111111; text-transform: capitalize; }
+.day-title { font-size: 16.5px; font-weight: 800; color: var(--text); text-transform: capitalize; }
 .trip-count-badge {
     font-size: 12px;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--primary-soft);
     color: var(--primary-dark);
+    white-space: nowrap;
 }
 
-.day-meta-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.day-meta-strip {
+    margin-bottom: 12px;
 }
-.day-meta-top {
+.day-meta-pills {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
 }
-.nodima-toggle {
+.meta-pill-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 10px;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
     border: 1px solid var(--border);
-    background: var(--surface-muted);
-    user-select: none;
+    background: #ffffff;
+    color: var(--text-light);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
 }
-.nodima-toggle.active {
-    background: #fdecea;
-    border-color: #f5c2c7;
+.meta-pill-btn.active {
+    background: var(--primary-soft);
+    border-color: rgba(211, 47, 47, 0.35);
     color: var(--primary-dark);
 }
-.nodima-toggle input { width: auto; height: auto; accent-color: var(--primary); }
-
-.meta-note-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
+.meta-pill-btn.has-note {
+    background: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.3);
+    color: #1d4ed8;
 }
-.meta-note-row input { height: 42px; border-radius: 12px; font-size: 14.5px; }
+.meta-note-drawer {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 8px;
+}
+.meta-note-drawer.visible { display: grid; }
+.meta-note-drawer input { height: 40px; border-radius: 11px; font-size: 14px; }
 .btn-save-meta {
-    height: 42px;
+    height: 40px;
     padding: 0 14px;
     border: none;
-    border-radius: 12px;
+    border-radius: 11px;
     background: #111827;
     color: #ffffff;
     font-size: 13px;
@@ -385,105 +404,100 @@ body {
 .trips-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 .schedule-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    border-radius: 16px;
-    padding: 12px 14px;
+    gap: 10px;
+    background: var(--surface-muted);
+    border-left: 3.5px solid var(--primary);
+    border-radius: 14px;
+    padding: 11px 12px;
 }
 .schedule-card-main { min-width: 0; flex: 1; }
 .schedule-time {
     display: inline-block;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--primary-dark);
-    background: var(--primary-soft);
-    padding: 3px 9px;
-    border-radius: 8px;
-    margin-bottom: 5px;
+    background: #ffffff;
+    padding: 2px 8px;
+    border-radius: 7px;
+    margin-bottom: 4px;
 }
 .schedule-patient {
     font-size: 15px;
     font-weight: 700;
-    color: #111111;
+    color: var(--text);
     word-break: break-word;
 }
 .schedule-sub {
     font-size: 12.5px;
     color: var(--text-light);
-    margin-top: 2px;
-}
-.schedule-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
+    margin-top: 1px;
 }
 .btn-card-action {
-    border: 1px solid var(--border);
-    background: var(--surface-muted);
-    color: #222222;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    font-size: 15px;
+    border: none;
+    background: #ffffff;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
-.btn-card-action:hover { border-color: var(--primary); color: var(--primary); }
+.btn-card-action:hover { color: var(--primary); }
 
 .empty-state {
     text-align: center;
-    padding: 26px 16px;
+    padding: 22px 14px;
     background: var(--surface-muted);
-    border: 1px dashed var(--border);
-    border-radius: 18px;
+    border-radius: 14px;
     color: var(--text-light);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
 }
 
-.btn-outline-primary {
+.btn-soft-primary {
     width: 100%;
-    border: 1px dashed var(--primary);
-    background: rgba(211, 47, 47, 0.07);
-    color: var(--primary);
-    border-radius: 14px;
-    padding: 13px;
+    border: none;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-radius: 13px;
+    padding: 12px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
+.btn-soft-primary:hover { background: #fbdada; }
 
-.form-group { margin-bottom: 14px; width: 100%; }
+.form-group { margin-bottom: 12px; width: 100%; }
 .inner-label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: #222222;
+    letter-spacing: 0.6px;
+    color: var(--text-light);
 }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 input, select, button { font-family: inherit; font-size: 16px; }
 input, select {
     width: 100%;
-    height: 48px;
+    height: 44px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 0 13px;
-    font-size: 16px;
+    border-radius: 12px;
+    padding: 0 12px;
+    font-size: 15.5px;
     font-weight: 500;
     color: var(--text);
     background: #ffffff;
@@ -491,54 +505,59 @@ input, select {
 input:focus, select:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.13);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
 }
 input.is-invalid, select.is-invalid {
     border-color: var(--primary);
     background: #fff8f8;
 }
 
+.patient-picker-card {
+    background: var(--surface-muted);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .new-patient-box {
     display: none;
     background: var(--surface-muted);
-    border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 13px;
-    margin-bottom: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
 }
 .new-patient-box.visible { display: block; }
 .header-preview {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--text-light);
     background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 7px 10px;
-    margin-top: 4px;
+    border-radius: 9px;
+    padding: 6px 10px;
 }
 
 .trip-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 12px;
+    border-radius: 16px;
+    padding: 11px;
     margin-bottom: 10px;
 }
 .trip-field-full { grid-column: span 2; }
 .btn-remove-date {
     grid-column: span 2;
     width: 100%;
-    height: 36px;
+    height: 34px;
     border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #ffffff;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--primary);
     font-size: 12px;
     font-weight: 700;
-    text-transform: uppercase;
     cursor: pointer;
 }
 
@@ -546,65 +565,58 @@ input.is-invalid, select.is-invalid {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-    font-size: 13px;
+    gap: 8px;
+    padding: 6px 2px 12px;
+    font-size: 12.5px;
     font-weight: 600;
+    color: var(--text-light);
 }
-.mode-row select { width: auto; height: 36px; font-size: 13.5px; padding: 0 10px; border-radius: 10px; }
+.mode-row select { width: auto; height: 34px; font-size: 13px; padding: 0 10px; border-radius: 10px; }
 
 .btn-submit {
     width: 100%;
     border: none;
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--primary);
     color: #ffffff;
-    height: 54px;
-    font-size: 16px;
+    height: 50px;
+    font-size: 15.5px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(211, 47, 47, 0.28);
+    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.25);
 }
 .btn-submit:hover { background: var(--primary-dark); }
 .btn-submit:disabled { opacity: 0.65; cursor: wait; }
 
 details.history-panel {
-    margin-top: 14px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 10px 14px;
-    font-size: 13px;
+    margin-top: 12px;
+    font-size: 12.5px;
 }
 details.history-panel summary {
     cursor: pointer;
     font-weight: 700;
-    color: #333333;
+    color: var(--text-light);
     list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 6px 4px;
 }
 details.history-panel summary::-webkit-details-marker { display: none; }
 .history-list {
-    margin-top: 10px;
+    margin-top: 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-height: 200px;
+    gap: 6px;
+    max-height: 180px;
     overflow-y: auto;
 }
 .history-item {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: var(--surface-muted);
+    border-radius: 11px;
     padding: 8px 10px;
     font-size: 12px;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 .history-item-head {
     display: flex;
@@ -623,11 +635,11 @@ details.history-panel summary::-webkit-details-marker { display: none; }
 .badge-pending { background: var(--amber-bg); color: var(--amber-text); }
 
 .footer {
-    margin-top: 16px;
+    margin-top: 10px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--text-light);
 }
 
 .success-screen {
@@ -639,7 +651,7 @@ details.history-panel summary::-webkit-details-marker { display: none; }
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 28px;
+    padding: 26px;
     text-align: center;
     opacity: 0;
     pointer-events: none;
@@ -648,76 +660,51 @@ details.history-panel summary::-webkit-details-marker { display: none; }
 }
 .success-screen.active { opacity: 1; pointer-events: auto; }
 .success-icon {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
     background: var(--green-soft);
     color: var(--green);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 800;
     margin-bottom: 14px;
 }
-.success-title { font-size: 21px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
-.success-text { font-size: 14.5px; color: #444444; line-height: 1.5; margin-bottom: 20px; max-width: 380px; }
-.success-actions { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
+.success-title { font-size: 20px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.success-text { font-size: 14px; color: var(--text-light); line-height: 1.5; margin-bottom: 18px; max-width: 360px; }
+.success-actions { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 10px; }
 .btn-secondary {
     width: 100%;
-    height: 46px;
+    height: 44px;
     border: 1px solid var(--border);
     background: #ffffff;
-    color: #222222;
-    border-radius: 14px;
-    font-size: 14.5px;
+    color: var(--text);
+    border-radius: 13px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 }
 
 dialog {
     margin: auto;
-    width: min(92vw, 440px);
+    width: min(92vw, 400px);
     border: none;
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 20px;
+    padding: 18px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     background: #ffffff;
     color: var(--text);
 }
 dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); }
-.dialog-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+.dialog-title { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; }
 .dialog-actions { display: flex; gap: 8px; margin-top: 14px; }
-.dialog-actions button { flex: 1; height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.dialog-actions button { flex: 1; height: 42px; border-radius: 11px; font-size: 14px; font-weight: 700; cursor: pointer; }
 .dialog-actions button:disabled { opacity: 0.6; cursor: wait; }
 .btn-danger-outline { border: 1px solid #f5c2c7; background: #fdecea; color: #842029; }
-.btn-cancel { border: 1px solid var(--border); background: #ffffff; color: #333333; }
+.btn-cancel { border: 1px solid var(--border); background: #ffffff; color: var(--text); }
 .btn-primary-sm { border: none; background: var(--primary); color: #ffffff; }
-
-.date-picker-btn {
-    width: 100%;
-    height: 48px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 0 13px;
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--text);
-    background: #ffffff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    text-align: left;
-}
-.date-stepper .date-picker-btn { height: 44px; border-radius: 12px; justify-content: center; }
-.date-picker-btn:hover { border-color: var(--primary); }
-.date-picker-btn.is-invalid { border-color: var(--primary); background: #fff8f8; }
 
 .cal-header {
     display: flex;
@@ -726,7 +713,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     gap: 8px;
     margin-bottom: 12px;
 }
-.cal-month-label { font-size: 16px; font-weight: 800; color: #111111; }
+.cal-month-label { font-size: 15.5px; font-weight: 800; color: var(--text); }
 .cal-weekdays, .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -742,27 +729,31 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     padding: 4px 0;
 }
 .cal-day {
-    height: 40px;
+    height: 38px;
     border: 1px solid transparent;
     border-radius: 10px;
     background: var(--surface-muted);
-    color: #111111;
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
 .cal-day:hover { border-color: var(--primary); }
 .cal-day.is-weekend { background: #fdf2f2; color: #9b2c2c; }
-.cal-day.is-today { border-color: #111111; }
+.cal-day.is-today { border-color: var(--text); }
 .cal-day.is-selected { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 800; }
-.cal-empty { height: 40px; }
+.cal-empty { height: 38px; }
 
 @media (max-width: 480px) {
-    body { background-position: 62% center; background-attachment: scroll; }
-    .container { padding: 16px 15px 20px; }
+    body {
+        padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+        background-position: 62% center;
+        background-attachment: scroll;
+    }
+    .container { padding: 14px 14px 16px; border-radius: 22px; }
     .grid-2 { grid-template-columns: 1fr; gap: 0; }
-    .trip-row { grid-template-columns: 1fr 1fr; }
-    .date-stepper { grid-template-columns: 40px 1fr 40px 40px; }
+    .date-stepper { grid-template-columns: 36px minmax(0, 1fr) 36px 36px; gap: 5px; }
+    .step-btn, .date-stepper .date-picker-btn { height: 38px; font-size: 14.5px; }
 }
 </style>
 </head>
@@ -784,7 +775,15 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
             <span class="status-dot" aria-hidden="true"></span>
             <span id="networkStatusText">Online</span>
         </div>
-        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Impostazioni" title="Impostazioni">⚙️</button>
+        <div class="top-actions">
+            <a id="sheetLinkTop" class="btn-sheet-top" href="#" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <span>Tabella</span>
+            </a>
+            <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Impostazioni" title="Impostazioni">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.41 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+        </div>
     </div>
 
     <div class="banner install-banner" id="installBanner">
@@ -801,21 +800,16 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
     </div>
 
     <header class="header">
-        <div class="brand-row">
-            <img src="logo.png" alt="AIL Novara VCO" class="logo" width="92" height="30" />
-            <div class="brand-text">
-                <h1>AIL Novara</h1>
-                <p>Gestione Trasporti</p>
-            </div>
+        <img src="logo.png" alt="AIL Novara VCO" class="logo" width="80" height="26" />
+        <div class="brand-text">
+            <h1>AIL Novara</h1>
+            <p>Gestione Trasporti</p>
         </div>
-        <a id="sheetLinkTop" class="btn-sheet-top" href="#" target="_blank" rel="noopener noreferrer">
-            📊 <span>Tabella</span>
-        </a>
     </header>
 
     <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" id="tabScheduleBtn" role="tab" aria-selected="true">📅 Calendario</button>
-        <button type="button" class="nav-tab" id="tabAddBtn" role="tab" aria-selected="false">➕ Nuovo</button>
+        <button type="button" class="nav-tab active" id="tabScheduleBtn" role="tab" aria-selected="true">Calendario</button>
+        <button type="button" class="nav-tab" id="tabAddBtn" role="tab" aria-selected="false">+ Nuovo</button>
     </div>
 
     <div class="form-error" id="globalError" role="alert" aria-live="polite"></div>
@@ -831,10 +825,12 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
                 <span class="sheet-badge" id="sheetTabBadge">—</span>
             </div>
             <div class="date-stepper">
-                <button type="button" class="step-btn" id="prevDayBtn" aria-label="Giorno precedente">◀</button>
+                <button type="button" class="step-btn" id="prevDayBtn" aria-label="Giorno precedente">‹</button>
                 <button type="button" id="scheduleDateBtn" class="date-picker-btn" aria-haspopup="dialog" aria-label="Seleziona data">—</button>
-                <button type="button" class="step-btn" id="nextDayBtn" aria-label="Giorno successivo">▶</button>
-                <button type="button" class="step-btn" id="refreshScheduleBtn" aria-label="Aggiorna" title="Aggiorna">↻</button>
+                <button type="button" class="step-btn" id="nextDayBtn" aria-label="Giorno successivo">›</button>
+                <button type="button" class="step-btn" id="refreshScheduleBtn" aria-label="Aggiorna" title="Aggiorna">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                </button>
             </div>
         </div>
 
@@ -843,35 +839,29 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
             <span class="trip-count-badge" id="dayTripCount">0</span>
         </div>
 
-        <div class="day-meta-card" id="dayMetaCard">
-            <div class="day-meta-top">
-                <label class="nodima-toggle" id="noDimaLabel">
-                    <input type="checkbox" id="noDimaCheckbox" />
-                    <span>🚫 NO Dima</span>
-                </label>
-                <span id="metaSaveHint" style="font-size:12px;color:var(--text-light);font-weight:600;"></span>
+        <div class="day-meta-strip">
+            <div class="day-meta-pills">
+                <button type="button" class="meta-pill-btn" id="noDimaToggleBtn" aria-pressed="false">NO Dima</button>
+                <button type="button" class="meta-pill-btn" id="noteToggleBtn" aria-expanded="false">+ Nota giorno</button>
+                <span id="metaSaveHint" style="font-size:12px;color:var(--green);font-weight:700;"></span>
             </div>
-            <div class="meta-note-row">
-                <input type="text" id="dayNoteInput" placeholder="Nota del giorno (Note)..." aria-label="Nota del giorno" />
+            <div class="meta-note-drawer" id="metaNoteDrawer">
+                <input type="text" id="dayNoteInput" placeholder="Scrivi nota del giorno..." aria-label="Nota del giorno" />
                 <button type="button" class="btn-save-meta" id="saveDayMetaBtn">Salva</button>
             </div>
         </div>
 
         <div class="trips-list" id="scheduleTripsList"></div>
 
-        <button type="button" class="btn-outline-primary" id="quickAddForDayBtn">+ Aggiungi trasporto per questo giorno</button>
+        <button type="button" class="btn-soft-primary" id="quickAddForDayBtn">+ Aggiungi trasporto per questo giorno</button>
     </section>
 
     <!-- TAB 2: NUOVO TRASPORTO -->
     <section class="tab-panel" id="addPanel" role="tabpanel">
         <form id="bookingForm" novalidate>
-            <div class="form-group">
-                <label class="inner-label" for="patientSearch">Cerca paziente nel foglio</label>
-                <input type="search" id="patientSearch" placeholder="Scrivi cognome o città..." />
-            </div>
-
-            <div class="form-group">
-                <label class="inner-label" for="patientSelect">Paziente</label>
+            <div class="patient-picker-card">
+                <label class="inner-label" for="patientSelect" style="margin-bottom:0;">Paziente</label>
+                <input type="search" id="patientSearch" placeholder="Filtra per cognome o città..." aria-label="Cerca paziente nel foglio" />
                 <select id="patientSelect" required></select>
             </div>
 
@@ -886,8 +876,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
                         <input type="text" id="newCitta" placeholder="Es. Novara" />
                     </div>
                 </div>
-                <div class="form-group" style="margin-bottom:6px;">
-                    <label class="inner-label" for="newFixedNote">Nota fissa nell’intestazione (opzionale)</label>
+                <div class="form-group" style="margin-bottom:8px;">
+                    <label class="inner-label" for="newFixedNote">Nota fissa (opzionale)</label>
                     <input type="text" id="newFixedNote" placeholder="Es. carrozzina, sono 2..." />
                 </div>
                 <div class="header-preview" id="newHeaderPreview">Colonna: —</div>
@@ -895,17 +885,17 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 
             <div class="form-warn" id="weekendWarn"></div>
 
-            <div class="form-group">
-                <span class="inner-label">Date e orari / dettagli trasporti</span>
+            <div class="form-group" style="margin-bottom:8px;">
+                <span class="inner-label">Date e orari</span>
                 <div id="tripsContainer"></div>
-                <button type="button" class="btn-outline-primary" id="addTripBtn">+ Aggiungi un altro giorno (Max 5)</button>
+                <button type="button" class="btn-soft-primary" id="addTripBtn">+ Aggiungi un altro giorno (Max 5)</button>
             </div>
 
             <div class="mode-row">
                 <span>Se la cella ha già un valore:</span>
                 <select id="writeModeSelect" aria-label="Modalità di scrittura">
                     <option value="append">Aggiungi con « / »</option>
-                    <option value="replace">Sostituisci cella</option>
+                    <option value="replace">Sostituisci</option>
                 </select>
             </div>
 
@@ -915,7 +905,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 
     <details class="history-panel" id="historyPanel">
         <summary>
-            <span>Registro locale (ultime operazioni)</span>
+            <span>Registro locale</span>
             <span id="historyCount">0</span>
         </summary>
         <div class="history-list" id="historyList"></div>
@@ -927,9 +917,9 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 <!-- Calendario italiano -->
 <dialog id="italianCalendarDialog" aria-label="Seleziona data">
     <div class="cal-header">
-        <button type="button" class="step-btn" id="calPrevMonthBtn" aria-label="Mese precedente" style="width:40px;">◀</button>
+        <button type="button" class="step-btn" id="calPrevMonthBtn" aria-label="Mese precedente" style="width:38px;">‹</button>
         <div class="cal-month-label" id="calMonthLabel">—</div>
-        <button type="button" class="step-btn" id="calNextMonthBtn" aria-label="Mese successivo" style="width:40px;">▶</button>
+        <button type="button" class="step-btn" id="calNextMonthBtn" aria-label="Mese successivo" style="width:38px;">›</button>
     </div>
     <div class="cal-weekdays">
         <div class="cal-weekday">Lun</div>
@@ -951,7 +941,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
 <!-- Modifica cella esistente -->
 <dialog id="editTripDialog">
     <div class="dialog-title">Modifica cella</div>
-    <div id="editDialogPatient" style="font-size:13.5px;font-weight:700;color:var(--text-light);margin-bottom:10px;"></div>
+    <div id="editDialogPatient" style="font-size:13px;font-weight:700;color:var(--text-light);margin-bottom:10px;"></div>
     <div class="form-group" style="margin-bottom:0;">
         <label class="inner-label" for="editCellValueInput">Valore cella (orario / nota)</label>
         <input type="text" id="editCellValueInput" placeholder="Es. 08:30 oppure 08:30 con badante" />
@@ -1002,6 +992,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
     ];
 
+    const CAL_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+    const EDIT_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+
     class ServerError extends Error {
         constructor(message) {
             super(message);
@@ -1012,12 +1005,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const getScriptUrl = () => localStorage.getItem(STORAGE_KEYS.scriptUrl) || DEFAULT_SCRIPT_URL;
     const getSheetUrl = () => localStorage.getItem(STORAGE_KEYS.sheetUrl) || DEFAULT_SHEET_URL;
 
-    let monthDataCache = {}; // key: "YYYY-MM" -> payload from doGet
+    let monthDataCache = {};
     let currentPatientsList = [];
     let tripIdCounter = 0;
     let isSubmitting = false;
     let deferredInstallPrompt = null;
     let editingTarget = null;
+    let selectedScheduleDate = '';
+    let noDimaActive = false;
+    let noteDrawerForcedOpen = false;
+    let calendarState = { year: 2026, month: 12, selectedIso: '', onPick: null };
 
     const globalError = document.getElementById('globalError');
     const weekendWarn = document.getElementById('weekendWarn');
@@ -1028,18 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabAddBtn = document.getElementById('tabAddBtn');
     const schedulePanel = document.getElementById('schedulePanel');
     const addPanel = document.getElementById('addPanel');
-    let selectedScheduleDate = '';
-    let calendarState = { year: 2026, month: 12, selectedIso: '', onPick: null };
-
     const scheduleDateBtn = document.getElementById('scheduleDateBtn');
-    const italianCalendarDialog = document.getElementById('italianCalendarDialog');
-    const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
-    const calNextMonthBtn = document.getElementById('calNextMonthBtn');
-    const calMonthLabel = document.getElementById('calMonthLabel');
-    const calDaysGrid = document.getElementById('calDaysGrid');
-    const calTodayBtn = document.getElementById('calTodayBtn');
-    const calTomorrowBtn = document.getElementById('calTomorrowBtn');
-    const calCloseBtn = document.getElementById('calCloseBtn');
     const btnToday = document.getElementById('btnToday');
     const btnTomorrow = document.getElementById('btnTomorrow');
     const prevDayBtn = document.getElementById('prevDayBtn');
@@ -1048,11 +1034,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const sheetTabBadge = document.getElementById('sheetTabBadge');
     const selectedDayTitle = document.getElementById('selectedDayTitle');
     const dayTripCount = document.getElementById('dayTripCount');
-    const noDimaCheckbox = document.getElementById('noDimaCheckbox');
-    const noDimaLabel = document.getElementById('noDimaLabel');
+
+    const noDimaToggleBtn = document.getElementById('noDimaToggleBtn');
+    const noteToggleBtn = document.getElementById('noteToggleBtn');
+    const metaNoteDrawer = document.getElementById('metaNoteDrawer');
     const dayNoteInput = document.getElementById('dayNoteInput');
     const saveDayMetaBtn = document.getElementById('saveDayMetaBtn');
     const metaSaveHint = document.getElementById('metaSaveHint');
+
     const scheduleTripsList = document.getElementById('scheduleTripsList');
     const quickAddForDayBtn = document.getElementById('quickAddForDayBtn');
 
@@ -1082,6 +1071,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const dismissInstallBtn = document.getElementById('dismissInstallBtn');
     const historyList = document.getElementById('historyList');
     const historyCount = document.getElementById('historyCount');
+
+    const italianCalendarDialog = document.getElementById('italianCalendarDialog');
+    const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+    const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+    const calMonthLabel = document.getElementById('calMonthLabel');
+    const calDaysGrid = document.getElementById('calDaysGrid');
+    const calTodayBtn = document.getElementById('calTodayBtn');
+    const calTomorrowBtn = document.getElementById('calTomorrowBtn');
+    const calCloseBtn = document.getElementById('calCloseBtn');
 
     const editTripDialog = document.getElementById('editTripDialog');
     const editDialogPatient = document.getElementById('editDialogPatient');
@@ -1122,7 +1120,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setScheduleDate = (isoStr) => {
         selectedScheduleDate = isoStr;
-        scheduleDateBtn.textContent = `${formatDisplayDate(isoStr)} 🗓️`;
+        scheduleDateBtn.innerHTML = `<span>${formatDisplayDate(isoStr)}</span>${CAL_ICON_SVG}`;
+    };
+
+    const updateMetaUI = (noteText) => {
+        noDimaToggleBtn.classList.toggle('active', noDimaActive);
+        noDimaToggleBtn.setAttribute('aria-pressed', String(noDimaActive));
+        noDimaToggleBtn.textContent = noDimaActive ? 'NO Dima ✓' : 'NO Dima';
+
+        const hasNote = Boolean(noteText && noteText.trim());
+        const showDrawer = noteDrawerForcedOpen || hasNote;
+        metaNoteDrawer.classList.toggle('visible', showDrawer);
+        noteToggleBtn.classList.toggle('has-note', hasNote);
+        noteToggleBtn.setAttribute('aria-expanded', String(showDrawer));
+        noteToggleBtn.textContent = hasNote ? 'Nota attiva' : (showDrawer ? 'Chiudi nota' : '+ Nota giorno');
     };
 
     const renderItalianCalendar = () => {
@@ -1132,7 +1143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         calDaysGrid.innerHTML = '';
 
         const firstDay = new Date(year, month - 1, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0 ... Sunday = 6
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month, 0).getDate();
 
         for (let i = 0; i < startOffset; i += 1) {
@@ -1239,7 +1250,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const newOpt = document.createElement('option');
         newOpt.value = '__NEW__';
-        newOpt.textContent = '➕ Nuovo paziente (aggiungi colonna)';
+        newOpt.textContent = '+ Nuovo paziente (aggiungi colonna)';
         patientSelect.appendChild(newOpt);
 
         if (prevVal && Array.from(patientSelect.options).some((o) => o.value === prevVal)) {
@@ -1304,13 +1315,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!monthData) {
             sheetTabBadge.textContent = '—';
             dayTripCount.textContent = '0';
+            noDimaActive = false;
+            dayNoteInput.value = '';
+            noteDrawerForcedOpen = false;
+            updateMetaUI('');
             scheduleTripsList.innerHTML = '<div class="empty-state">Nessun trasporto programmato per questa data.</div>';
             return;
         }
 
         sheetTabBadge.textContent = navigator.onLine
             ? monthData.sheetName
-            : `${monthData.sheetName} (Cache offline)`;
+            : `${monthData.sheetName} (offline)`;
 
         if (monthData.sheetUrl) {
             sheetLinkTop.href = monthData.sheetUrl;
@@ -1319,10 +1334,12 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPatientSelect(monthData.patients || []);
 
         const dayObj = (monthData.days || []).find((d) => Number(d.day) === day);
-        noDimaCheckbox.checked = Boolean(dayObj && dayObj.noDima);
-        noDimaLabel.classList.toggle('active', noDimaCheckbox.checked);
-        dayNoteInput.value = dayObj ? (dayObj.note || '') : '';
+        noDimaActive = Boolean(dayObj && dayObj.noDima);
+        const noteStr = dayObj ? (dayObj.note || '') : '';
+        dayNoteInput.value = noteStr;
+        noteDrawerForcedOpen = false;
         metaSaveHint.textContent = '';
+        updateMetaUI(noteStr);
 
         const trips = dayObj && Array.isArray(dayObj.trips) ? [...dayObj.trips] : [];
         trips.sort((a, b) => parseTimeSortKey(a.value) - parseTimeSortKey(b.value));
@@ -1361,24 +1378,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 main.appendChild(sub);
             }
 
-            const actions = document.createElement('div');
-            actions.className = 'schedule-actions';
-
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.className = 'btn-card-action';
-            editBtn.textContent = '✏️';
+            editBtn.innerHTML = EDIT_ICON_SVG;
             editBtn.setAttribute('aria-label', `Modifica ${trip.patient}`);
             editBtn.addEventListener('click', () => {
                 editingTarget = { date: isoDate, patientHeader: trip.patient, currentValue: trip.value };
-                editDialogPatient.textContent = `${trip.patient} • ${isoDate}`;
+                editDialogPatient.textContent = `${trip.patient} • ${formatDisplayDate(isoDate)}`;
                 editCellValueInput.value = trip.value;
                 editTripDialog.showModal();
             });
 
-            actions.appendChild(editBtn);
             card.appendChild(main);
-            card.appendChild(actions);
+            card.appendChild(editBtn);
             scheduleTripsList.appendChild(card);
         });
     };
@@ -1541,16 +1554,16 @@ document.addEventListener('DOMContentLoaded', () => {
         row.className = 'trip-row';
         row.innerHTML = `
             <div>
-                <label class="inner-label" for="${dId}">Data 🗓️</label>
+                <label class="inner-label" for="${dId}">Data</label>
                 <input type="hidden" class="date-input" value="${defaultDate}" />
-                <button type="button" id="${dId}" class="date-picker-btn date-trigger" aria-haspopup="dialog">${formatDisplayDate(defaultDate)} <span>🗓️</span></button>
+                <button type="button" id="${dId}" class="date-picker-btn date-trigger" aria-haspopup="dialog"><span>${formatDisplayDate(defaultDate)}</span>${CAL_ICON_SVG}</button>
             </div>
             <div>
-                <label class="inner-label" for="${tId}">Ora ⏰</label>
+                <label class="inner-label" for="${tId}">Ora</label>
                 <input type="time" id="${tId}" class="time-input" />
             </div>
             <div class="trip-field-full">
-                <label class="inner-label" for="${nId}">Testo aggiuntivo nella cella (opzionale)</label>
+                <label class="inner-label" for="${nId}">Nota cella (opzionale)</label>
                 <input type="text" id="${nId}" class="note-input" placeholder="Es. con badante, ritorno, 8.30-9.00" />
             </div>
         `;
@@ -1563,7 +1576,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dateBtn.addEventListener('click', () => {
             openItalianCalendar(dateInp.value || getTomorrowISO(), async (pickedIso) => {
                 dateInp.value = pickedIso;
-                dateBtn.innerHTML = `${formatDisplayDate(pickedIso)} <span>🗓️</span>`;
+                dateBtn.innerHTML = `<span>${formatDisplayDate(pickedIso)}</span>${CAL_ICON_SVG}`;
                 dateBtn.classList.remove('is-invalid');
                 showError('');
                 checkWeekendWarning();
@@ -1574,6 +1587,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
+
         [timeInp, noteInp].forEach((inp) => {
             inp.addEventListener('input', () => {
                 timeInp.classList.remove('is-invalid');
@@ -1586,7 +1600,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rm = document.createElement('button');
             rm.type = 'button';
             rm.className = 'btn-remove-date';
-            rm.textContent = 'Elimina';
+            rm.textContent = 'Rimuovi giorno';
             rm.addEventListener('click', () => {
                 row.remove();
                 updateAddTripBtn();
@@ -1627,15 +1641,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
 
         if (deferredInstallPrompt) {
-            installText.textContent = "Installa l'app su PC o telefono per un accesso rapido.";
+            installText.textContent = "Installa l'app su PC o telefono per aprirla subito.";
             installBtn.style.display = 'inline-block';
             installBanner.classList.add('visible');
         } else if (isIOS) {
-            installText.textContent = 'Su iPhone/iPad: tocca Condividi (□↑) → "Aggiungi alla schermata Home".';
+            installText.textContent = 'Su iPhone: Condividi → "Aggiungi alla schermata Home".';
             installBtn.style.display = 'none';
             installBanner.classList.add('visible');
         } else if (isMacSafari) {
-            installText.textContent = 'Su Mac Safari: menu File → "Aggiungi al Dock".';
+            installText.textContent = 'Su Mac Safari: File → "Aggiungi al Dock".';
             installBtn.style.display = 'none';
             installBanner.classList.add('visible');
         } else {
@@ -1643,7 +1657,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Event wiring
+    // Navigazione calendario
     tabScheduleBtn.addEventListener('click', () => switchTab('schedule'));
     tabAddBtn.addEventListener('click', () => switchTab('add'));
 
@@ -1687,13 +1701,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const payload = {
             action: 'updateDayMeta',
             date: dateVal,
-            noDima: noDimaCheckbox.checked ? 'X' : '',
+            noDima: noDimaActive ? 'X' : '',
             note: dayNoteInput.value.trim()
         };
         saveDayMetaBtn.disabled = true;
-        noDimaCheckbox.disabled = true;
+        noDimaToggleBtn.disabled = true;
         metaSaveHint.textContent = '...';
-        noDimaLabel.classList.toggle('active', noDimaCheckbox.checked);
+        updateMetaUI(payload.note);
 
         const entryId = `${Date.now()}-meta`;
         let synced = false;
@@ -1722,7 +1736,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             recordHistory({
                 id: entryId,
-                title: `📅 ${dateVal} (NO Dima / Note)`,
+                title: `${formatDisplayDate(dateVal)} (NO Dima / Note)`,
                 detail: `NO Dima: ${payload.noDima || '—'} | Note: ${payload.note || '—'}`,
                 synced
             });
@@ -1733,11 +1747,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         saveDayMetaBtn.disabled = false;
-        noDimaCheckbox.disabled = false;
+        noDimaToggleBtn.disabled = false;
     };
 
-    noDimaCheckbox.addEventListener('change', saveDayMetadata);
+    noDimaToggleBtn.addEventListener('click', () => {
+        noDimaActive = !noDimaActive;
+        saveDayMetadata();
+    });
+    noteToggleBtn.addEventListener('click', () => {
+        noteDrawerForcedOpen = !metaNoteDrawer.classList.contains('visible');
+        updateMetaUI(dayNoteInput.value);
+        if (noteDrawerForcedOpen) dayNoteInput.focus();
+    });
     saveDayMetaBtn.addEventListener('click', saveDayMetadata);
+    dayNoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            saveDayMetadata();
+        }
+    });
 
     patientSearch.addEventListener('input', () => renderPatientSelect());
 
@@ -1855,7 +1883,7 @@ document.addEventListener('DOMContentLoaded', () => {
         recordHistory({
             id: entryId,
             title: patientHeader,
-            detail: trips.map((tr) => `${tr.date}: ${tr.value}`).join(' | '),
+            detail: trips.map((tr) => `${formatDisplayDate(tr.date)}: ${tr.value}`).join(' | '),
             synced
         });
 
@@ -1926,7 +1954,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         recordHistory({
             id: entryId,
-            title: `${editingTarget.patientHeader} (${editingTarget.date})`,
+            title: `${editingTarget.patientHeader} (${formatDisplayDate(editingTarget.date)})`,
             detail: `${editingTarget.currentValue} → ${newValue.trim() || '(svuotato)'}`,
             synced
         });
