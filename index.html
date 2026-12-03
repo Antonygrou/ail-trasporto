@@ -329,27 +329,27 @@ body {
 .date-picker-btn:hover { border-color: var(--primary); }
 .date-picker-btn.is-invalid { border: 1px solid var(--primary); background: #fff8f8; }
 
-.day-summary-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    gap: 8px;
+.day-meta-strip {
+    margin-top: 10px;
 }
-.day-title { font-size: 16.5px; font-weight: 800; color: var(--text); text-transform: capitalize; }
-.trip-count-badge {
+.day-active-alerts {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.day-active-alerts.visible { display: flex; }
+.alert-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    white-space: nowrap;
 }
-
-.day-meta-strip {
-    margin-bottom: 12px;
-}
+.alert-chip-danger { background: var(--primary-soft); color: var(--primary-dark); }
+.alert-chip-info { background: #eff6ff; color: #1d4ed8; }
 .day-meta-pills {
     display: flex;
     align-items: center;
@@ -360,13 +360,13 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 12px;
+    height: 32px;
+    padding: 0 11px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: #ffffff;
     color: var(--text-light);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -457,12 +457,19 @@ body {
 
 .empty-state {
     text-align: center;
-    padding: 22px 14px;
+    padding: 20px 14px;
     background: var(--surface-muted);
-    border-radius: 14px;
+    border-radius: 16px;
     color: var(--text-light);
     font-size: 13.5px;
     font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.empty-state .btn-soft-primary {
+    max-width: 260px;
 }
 
 .btn-soft-primary {
@@ -834,10 +841,11 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
             </div>
         </div>
 
-        <div class="day-summary-header">
-            <div class="day-title" id="selectedDayTitle">—</div>
-            <span class="trip-count-badge" id="dayTripCount">0</span>
-        </div>
+        <div class="day-active-alerts" id="dayActiveAlerts"></div>
+
+        <div class="trips-list" id="scheduleTripsList"></div>
+
+        <button type="button" class="btn-soft-primary" id="quickAddForDayBtn" style="display:none;">+ Aggiungi trasporto per questo giorno</button>
 
         <div class="day-meta-strip">
             <div class="day-meta-pills">
@@ -850,10 +858,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); 
                 <button type="button" class="btn-save-meta" id="saveDayMetaBtn">Salva</button>
             </div>
         </div>
-
-        <div class="trips-list" id="scheduleTripsList"></div>
-
-        <button type="button" class="btn-soft-primary" id="quickAddForDayBtn">+ Aggiungi trasporto per questo giorno</button>
     </section>
 
     <!-- TAB 2: NUOVO TRASPORTO -->
@@ -986,7 +990,7 @@ document.addEventListener('DOMContentLoaded', () => {
         installDismissed: 'ail_install_dismissed'
     };
 
-    const WEEKDAYS_IT = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+    const WEEKDAYS_SHORT_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
     const MONTHS_IT = [
         'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
         'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
@@ -1032,8 +1036,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextDayBtn = document.getElementById('nextDayBtn');
     const refreshScheduleBtn = document.getElementById('refreshScheduleBtn');
     const sheetTabBadge = document.getElementById('sheetTabBadge');
-    const selectedDayTitle = document.getElementById('selectedDayTitle');
-    const dayTripCount = document.getElementById('dayTripCount');
+    const dayActiveAlerts = document.getElementById('dayActiveAlerts');
 
     const noDimaToggleBtn = document.getElementById('noDimaToggleBtn');
     const noteToggleBtn = document.getElementById('noteToggleBtn');
@@ -1069,6 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const installText = document.getElementById('installText');
     const installBtn = document.getElementById('installBtn');
     const dismissInstallBtn = document.getElementById('dismissInstallBtn');
+    const historyPanel = document.getElementById('historyPanel');
     const historyList = document.getElementById('historyList');
     const historyCount = document.getElementById('historyCount');
 
@@ -1120,7 +1124,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setScheduleDate = (isoStr) => {
         selectedScheduleDate = isoStr;
-        scheduleDateBtn.innerHTML = `<span>${formatDisplayDate(isoStr)}</span>${CAL_ICON_SVG}`;
+        const [y, m, d] = isoStr.split('-').map(Number);
+        const wd = WEEKDAYS_SHORT_IT[new Date(y, m - 1, d).getDay()];
+        scheduleDateBtn.innerHTML = `<span>${wd}, ${formatDisplayDate(isoStr)}</span>${CAL_ICON_SVG}`;
     };
 
     const updateMetaUI = (noteText) => {
@@ -1128,12 +1134,28 @@ document.addEventListener('DOMContentLoaded', () => {
         noDimaToggleBtn.setAttribute('aria-pressed', String(noDimaActive));
         noDimaToggleBtn.textContent = noDimaActive ? 'NO Dima ✓' : 'NO Dima';
 
-        const hasNote = Boolean(noteText && noteText.trim());
-        const showDrawer = noteDrawerForcedOpen || hasNote;
+        const trimmedNote = noteText ? noteText.trim() : '';
+        const hasNote = Boolean(trimmedNote);
+        const showDrawer = noteDrawerForcedOpen;
         metaNoteDrawer.classList.toggle('visible', showDrawer);
         noteToggleBtn.classList.toggle('has-note', hasNote);
         noteToggleBtn.setAttribute('aria-expanded', String(showDrawer));
-        noteToggleBtn.textContent = hasNote ? 'Nota attiva' : (showDrawer ? 'Chiudi nota' : '+ Nota giorno');
+        noteToggleBtn.textContent = showDrawer ? 'Chiudi nota' : (hasNote ? 'Modifica nota' : '+ Nota giorno');
+
+        dayActiveAlerts.innerHTML = '';
+        if (noDimaActive) {
+            const c = document.createElement('span');
+            c.className = 'alert-chip alert-chip-danger';
+            c.textContent = 'NO Dima';
+            dayActiveAlerts.appendChild(c);
+        }
+        if (hasNote) {
+            const c = document.createElement('span');
+            c.className = 'alert-chip alert-chip-info';
+            c.textContent = `Nota: ${trimmedNote}`;
+            dayActiveAlerts.appendChild(c);
+        }
+        dayActiveAlerts.classList.toggle('visible', noDimaActive || hasNote);
     };
 
     const renderItalianCalendar = () => {
@@ -1301,31 +1323,46 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const renderEmptyDayState = () => {
+        scheduleTripsList.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'empty-state';
+        const msg = document.createElement('div');
+        msg.textContent = 'Nessun trasporto per questa data.';
+        const addBtnInline = document.createElement('button');
+        addBtnInline.type = 'button';
+        addBtnInline.className = 'btn-soft-primary';
+        addBtnInline.textContent = '+ Aggiungi trasporto';
+        addBtnInline.addEventListener('click', () => {
+            tripsContainer.innerHTML = '';
+            createTripRow(selectedScheduleDate || getTomorrowISO(), false);
+            switchTab('add');
+        });
+        box.appendChild(msg);
+        box.appendChild(addBtnInline);
+        scheduleTripsList.appendChild(box);
+        quickAddForDayBtn.style.display = 'none';
+    };
+
     const renderScheduleForDate = async (isoDate, forceNetwork = false) => {
         const [year, month, day] = isoDate.split('-').map(Number);
-        const dt = new Date(year, month - 1, day);
 
         btnToday.classList.toggle('active', isoDate === getTodayISO());
         btnTomorrow.classList.toggle('active', isoDate === getTomorrowISO());
 
-        selectedDayTitle.textContent = `${WEEKDAYS_IT[dt.getDay()]}, ${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
         scheduleTripsList.innerHTML = '<div class="empty-state">Caricamento dal foglio...</div>';
+        quickAddForDayBtn.style.display = 'none';
 
         const monthData = await fetchMonthData(year, month, forceNetwork);
         if (!monthData) {
             sheetTabBadge.textContent = '—';
-            dayTripCount.textContent = '0';
             noDimaActive = false;
             dayNoteInput.value = '';
             noteDrawerForcedOpen = false;
             updateMetaUI('');
-            scheduleTripsList.innerHTML = '<div class="empty-state">Nessun trasporto programmato per questa data.</div>';
+            renderEmptyDayState();
             return;
         }
-
-        sheetTabBadge.textContent = navigator.onLine
-            ? monthData.sheetName
-            : `${monthData.sheetName} (offline)`;
 
         if (monthData.sheetUrl) {
             sheetLinkTop.href = monthData.sheetUrl;
@@ -1344,13 +1381,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const trips = dayObj && Array.isArray(dayObj.trips) ? [...dayObj.trips] : [];
         trips.sort((a, b) => parseTimeSortKey(a.value) - parseTimeSortKey(b.value));
 
-        dayTripCount.textContent = String(trips.length);
+        const countLabel = trips.length === 1 ? '1 viaggio' : `${trips.length} viaggi`;
+        sheetTabBadge.textContent = navigator.onLine
+            ? `${monthData.sheetName} • ${countLabel}`
+            : `${monthData.sheetName} • ${countLabel} (offline)`;
+
         scheduleTripsList.innerHTML = '';
 
         if (trips.length === 0) {
-            scheduleTripsList.innerHTML = '<div class="empty-state">Nessun trasporto programmato per questa data.</div>';
+            renderEmptyDayState();
             return;
         }
+
+        quickAddForDayBtn.style.display = 'block';
 
         trips.forEach((trip) => {
             const card = document.createElement('div');
@@ -1489,13 +1532,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const history = readJson(STORAGE_KEYS.history, []);
         historyCount.textContent = String(history.length);
         historyList.innerHTML = '';
+        historyPanel.style.display = history.length === 0 ? 'none' : 'block';
 
         if (history.length === 0) {
-            const empty = document.createElement('div');
-            empty.style.color = 'var(--text-light)';
-            empty.style.fontSize = '12px';
-            empty.textContent = 'Nessuna operazione salvata localmente.';
-            historyList.appendChild(empty);
             return;
         }
 
@@ -1707,6 +1746,7 @@ document.addEventListener('DOMContentLoaded', () => {
         saveDayMetaBtn.disabled = true;
         noDimaToggleBtn.disabled = true;
         metaSaveHint.textContent = '...';
+        noteDrawerForcedOpen = false;
         updateMetaUI(payload.note);
 
         const entryId = `${Date.now()}-meta`;
